@@ -1,0 +1,100 @@
+/* Grin Table — design tokens
+   Layer 1: primitives (brand hex from palette.pdf + derived neutrals)
+   Layer 2: semantic roles
+   Layer 3: component tokens
+   Components use semantic/component tokens only. */
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+  /* Brand (palette.pdf) */
+  --gt-jungle-600: #004547;   /* Deep Jungle Green — PRIMARY */
+  --gt-peach-300:  #FFD18B;   /* Peach-Orange — SECONDARY */
+  --gt-tomato-500: #FF634A;   /* Tomato — accent, CTAs only */
+
+  /* Derived (tints/shades of the brand colours, not new hues) */
+  --gt-jungle-800: #00302F;   /* deeper green for footer / overlays */
+  --gt-jungle-900: #002224;   /* green-black: ink on tomato + peach */
+  --gt-jungle-500: #1F5C5E;   /* hover step of primary */
+  --gt-ivory-50:   #FBF6EC;   /* paper — peach mixed into white */
+  --gt-ivory-100:  #F4EBDA;   /* alt paper */
+  --gt-peach-100:  #FFF0D6;   /* light peach wash */
+  --gt-ink-900:    #102A2B;   /* reading ink on paper (green-tinted near-black) */
+  --gt-ink-600:    #44595A;   /* muted ink on paper */
+  --gt-cream-100:  #F6EEDF;   /* reading text on green */
+  --gt-cream-300:  #CFD9D4;   /* muted text on green */
+
+  /* ---------- 2. Semantic ---------- */
+  --color-bg:            var(--gt-ivory-50);
+  --color-bg-alt:        var(--gt-ivory-100);
+  --color-bg-brand:      var(--gt-jungle-600);
+  --color-bg-brand-deep: var(--gt-jungle-800);
+  --color-bg-warm:       var(--gt-peach-300);
+
+  --color-fg:            var(--gt-ink-900);
+  --color-fg-muted:      var(--gt-ink-600);
+  --color-fg-on-brand:   var(--gt-cream-100);
+  --color-fg-on-brand-muted: var(--gt-cream-300);
+  --color-display-on-brand:  var(--gt-peach-300);
+  --color-fg-on-warm:    var(--gt-jungle-900);
+
+  --color-accent:        var(--gt-tomato-500);
+  --color-on-accent:     var(--gt-jungle-900);
+  --color-link:          var(--gt-jungle-600);
+  --color-link-on-brand: var(--gt-peach-300);
+
+  --color-hairline:          rgb(16 42 43 / 0.14);
+  --color-hairline-on-brand: rgb(246 238 223 / 0.18);
+  --color-focus:             var(--gt-jungle-600);
+  --color-focus-on-brand:    var(--gt-peach-300);
+
+  /* ---------- Type ---------- */
+  --font-display: "Marcellus", "Cormorant Garamond", Georgia, serif;
+  --font-text: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-display: clamp(2.875rem, 1.6rem + 4.2vw, 5.25rem); /* 46 → 84 */
+  --fs-h2:      clamp(2rem, 1.35rem + 2.3vw, 3.5rem);   /* 32 → 56 */
+  --fs-h3:      clamp(1.375rem, 1.15rem + .7vw, 1.75rem); /* 22 → 28 */
+  --fs-quote:   clamp(1.625rem, 1.1rem + 1.9vw, 2.75rem);
+  --fs-lead:    1.1875rem;  /* 19 */
+  --fs-body:    1rem;       /* 16 */
+  --fs-small:   0.875rem;   /* 14 */
+  --fs-label:   0.8125rem;  /* 13 */
+
+  --lh-display: 1.04;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+  --track-display: -0.01em;
+  --track-label: 0.08em;
+
+  /* ---------- Space (4-pt) ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-32: 128px;
+  --section-pad-top: clamp(96px, 8vw, 136px);
+  --section-pad-bottom: clamp(64px, 6vw, 104px);
+  --gutter: clamp(24px, 5.5vw, 80px);
+  --content-max: 1280px;
+  --header-h: 72px;
+
+  /* ---------- Shape & depth ---------- */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --shadow-lift: 0 18px 40px -24px rgb(0 34 36 / 0.45);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-enter: cubic-bezier(.22,1,.36,1);
+  --dur-fast: 150ms; --dur-base: 220ms; --dur-photo: 700ms;
+
+  /* ---------- 3. Component ---------- */
+  --btn-h: 52px;
+  --btn-pad-x: 28px;
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-fg: var(--color-on-accent);
+  --btn-primary-bg-hover: #F0573F;   /* tomato stepped ~6% toward ink */
+  --btn-ghost-border: currentColor;
+  --field-h: 52px;
+  --field-bg: var(--gt-ivory-50);
+  --field-border: rgb(16 42 43 / 0.6);   /* 3.6:1 on paper */
+}
