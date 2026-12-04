@@ -328,3 +328,126 @@ button,input,select{font:inherit;color:inherit}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js [data-enter]{opacity:1;transform:none}
 }
+
+/* ---------- v6: reserve sits after careers, before the footer ---------- */
+.careers{padding-bottom:var(--section-pad-bottom)}
+.reserve{position:relative;overflow:visible;z-index:2}
+
+/* ---------- Banquet: one button where the form used to sit ---------- */
+.banquet-cta{display:flex;align-items:center;justify-content:center;min-height:220px}
+@media (max-width:720px){
+  .banquet-cta{justify-content:flex-start;min-height:0;margin-top:var(--space-8)}
+}
+
+/* ---------- Smoke, as if the form arrived out of thin air ---------- */
+.smoke{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.reserve-grid{position:relative;z-index:1}
+.smoke span{
+  position:absolute;border-radius:50%;
+  width:min(42vw,460px);height:min(28vw,280px);
+  filter:blur(28px);opacity:0;
+  background:radial-gradient(circle, rgb(255 255 255 / .95) 0%, rgb(255 232 196 / .7) 36%, rgb(255 209 139 / .28) 62%, transparent 76%);
+}
+/* Wisps sit in the margins around the form, not across it */
+.smoke span:nth-child(1){left:-16%;top:-8%;}
+.smoke span:nth-child(2){right:-18%;left:auto;top:-10%;}
+.smoke span:nth-child(3){left:-18%;bottom:-16%;top:auto;}
+.smoke span:nth-child(4){right:-16%;left:auto;bottom:-18%;top:auto;}
+.smoke span:nth-child(5){left:22%;top:-28%;width:min(32vw,340px)}
+.smoke span:nth-child(6){right:20%;left:auto;bottom:-30%;top:auto;width:min(34vw,360px)}
+.smoke span:nth-child(7){left:-22%;top:28%;width:min(26vw,280px)}
+
+.reserve .smoke span{
+  background:radial-gradient(circle, rgb(255 255 255 / .9) 0%, rgb(232 226 206 / .55) 34%, rgb(0 69 71 / .22) 64%, transparent 78%);
+}
+.reserve .smoke span:nth-child(1){left:-22%;top:-18%}
+.reserve .smoke span:nth-child(2){right:-24%;top:-22%}
+.reserve .smoke span:nth-child(3){left:-24%;bottom:-22%}
+.reserve .smoke span:nth-child(4){right:-22%;bottom:-26%}
+.reserve .smoke span:nth-child(7){display:none}
+
+
+.reserve.is-revealing .smoke span,
+.smoke-dialog.is-revealing .smoke span{animation:smoke-bloom 1.6s cubic-bezier(.2,.6,.2,1) both}
+.reserve.is-revealing .smoke span:nth-child(2),
+.smoke-dialog.is-revealing .smoke span:nth-child(2){animation-delay:90ms}
+.reserve.is-revealing .smoke span:nth-child(3),
+.smoke-dialog.is-revealing .smoke span:nth-child(3){animation-delay:40ms}
+.reserve.is-revealing .smoke span:nth-child(4),
+.smoke-dialog.is-revealing .smoke span:nth-child(4){animation-delay:150ms}
+.reserve.is-revealing .smoke span:nth-child(5),
+.smoke-dialog.is-revealing .smoke span:nth-child(5){animation-delay:120ms}
+.reserve.is-revealing .smoke span:nth-child(6),
+.smoke-dialog.is-revealing .smoke span:nth-child(6){animation-delay:180ms}
+.reserve.is-revealing .smoke span:nth-child(7),
+.smoke-dialog.is-revealing .smoke span:nth-child(7){animation-delay:60ms}
+
+@keyframes smoke-bloom{
+  0%{opacity:0;transform:scale(.35) translateY(24px)}
+  22%{opacity:1}
+  58%{opacity:.72}
+  100%{opacity:0;transform:scale(1.55) translateY(-36px)}
+}
+.reserve.is-revealing .reserve-grid{animation:appear-from-smoke 1.15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes appear-from-smoke{
+  0%{opacity:0;transform:translateY(16px) scale(.97)}
+  45%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- Popups ---------- */
+.smoke-dialog{border:0;padding:0;background:transparent;max-width:min(640px,calc(100vw - 32px));width:100%;overflow:visible}
+.smoke-dialog::backdrop{background:rgb(0 34 36 / .62)}
+.smoke-dialog-panel{position:relative;z-index:2}
+.smoke-dialog.is-revealing .smoke-dialog-panel{animation:appear-from-smoke 1.15s cubic-bezier(.2,.7,.2,1) both}
+.smoke--dialog{inset:-34% -38%;z-index:1}
+.smoke--dialog span{
+  background:radial-gradient(circle, rgb(255 255 255 / .98) 0%, rgb(255 236 206 / .82) 34%, rgb(255 209 139 / .35) 62%, transparent 76%);
+}
+.dialog-close{position:absolute;top:14px;right:16px;z-index:4;border:0;background:transparent;color:var(--gt-jungle-600);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px}
+.smoke-dialog-panel form{display:grid;gap:20px}
+.smoke-dialog .booking{padding-top:clamp(40px,4vw,52px)}
+
+/* ---------- Calendar ---------- */
+.date-wrap{position:relative;z-index:5}
+.cal{position:absolute;z-index:8;top:calc(100% + 8px);left:0;width:min(300px,100%);background:var(--gt-ivory-50);color:var(--gt-jungle-900);border:1px solid rgb(0 69 71 / .22);box-shadow:var(--shadow-lift);padding:12px}
+.cal[hidden]{display:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-month{font-family:var(--font-display);font-size:1.1rem;color:var(--gt-jungle-600)}
+.cal-nav{width:34px;height:34px;border:1px solid rgb(0 69 71 / .25);background:transparent;color:var(--gt-jungle-600);cursor:pointer;font-size:18px;line-height:1}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-dow{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--color-fg-muted);padding:4px 0}
+.cal-day{height:32px;border:0;background:transparent;color:var(--gt-jungle-900);cursor:pointer;font:inherit;font-size:14px}
+.cal-day:hover:not(:disabled){background:var(--gt-peach-100)}
+.cal-day[aria-selected="true"]{background:var(--gt-jungle-600);color:var(--gt-ivory-50)}
+.cal-day:disabled{color:rgb(16 42 43 / .32);cursor:default}
+.cal-day.is-empty{visibility:hidden}
+
+/* On a wide popup, the month grid opens beside the card so it doesn't cover the fields below */
+/* Side calendar is positioned from script so the icon stays inside the date field. */
+.smoke-dialog .cal.is-aside{position:fixed;left:auto;top:auto;width:300px;z-index:20}
+
+
+@media (prefers-reduced-motion:reduce){
+  .reserve.is-revealing .smoke span,
+  .smoke-dialog.is-revealing .smoke span,
+  .reserve.is-revealing .reserve-grid,
+  .smoke-dialog.is-revealing .smoke-dialog-panel{animation:none!important;opacity:1;filter:none;transform:none}
+  .reserve .smoke span,.smoke-dialog .smoke span{opacity:0!important}
+}
+
+@media (max-width: 1079px){
+  .smoke-dialog .cal{
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    margin-top:10px;
+  }
+}
+
+@media (max-width: 1079px){
+  .smoke-dialog .date-wrap{flex-wrap:wrap}
+  .smoke-dialog .date-wrap input[data-date-text]{flex:1 1 auto;width:100%}
+  .smoke-dialog .cal{flex:1 0 100%;width:100%;position:relative}
+}
