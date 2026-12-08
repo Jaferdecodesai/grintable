@@ -1,19 +1,126 @@
-# Grin Table home page, v6 changelog
+# Grin Table home v8 (local preview only; not deployed)
 
-Copy of v5. The previous live site and repo stay as v5 until this version is pushed.
+Built 7 December 2026 (Asia/Dubai) from a copy of home-v7. home-v7, home-v6, deploy-v6 and github-grintable were not touched. Nothing was published, deployed or pushed.
+
+Brief (client spec 3.2, relayed by Jafer): redesign the homepage in the stated section order; use a cinematic full-width hero with a prominent Reserve button and a new real photograph; use live Instagram images in each section; keep the beige/light theme and the v7 type and restraint (Zaitoon and Eleven Madison Park). No illustrations, no stock, no generated images.
 
 ## Order
-The reserve-a-table form now sits after Careers, before the footer. Our story (Chapter I) follows the hero.
 
-## Reserve from the hero
-Every “Reserve a table” link scrolls to that form. After the scroll settles, a smoke reveal plays around the section, and the form fades in. The smoke stays in the margins so the fields stay readable.
+Hero → Signature dishes → Customer reviews → Restaurant images → Catering → Banquet booking → Behind the team → Careers → Reserve → Footer.
 
-## Catering and banquets
-“Enquire for catering” opens a new popup with event date, guests, occasion, name and mobile.
-The banquet section now has one button, “Plan your event”, which opens the existing plan-your-event form as a popup.
-Both popups use the same smoke reveal. Escape, Close, and a click on the backdrop dismiss them.
+The standalone Story chapter from v7 is not in the spec and was dropped. Chapter numbers were dropped with it.
 
-## Dates
-The hidden native date input did not open a calendar. Each date field now opens a month grid. Past days are disabled. On a wide popup the grid opens beside the card. On smaller screens it opens under the date field and pushes the next fields down.
+## This finishing pass (after the first v8 draft)
 
-Forms still do not send. The status line asks the guest to call 095264 48899.
+1. Dish feature cards share a CSS grid with equal 4:5 photographs and a reserved marker row, so the two titles sit on one baseline. The earlier margin hack on the second title is gone.
+2. The gap under the hero is a single rhythm: the hero’s bottom padding and the dishes’ top padding no longer stack two full section paddings.
+3. The two real dish photographs are the feature. The four typographic dishes (Seafood platter, Malabar biryani, Al Faham, Fish meals) sit underneath as a quieter menu list, with a “View full menu” link marked [CONFIRM].
+4. The gallery is a 2×2 of modest 4:5 plates (max 312 CSS pixels wide, so 640-pixel reel covers are never upscaled). It now includes the dining hall, lounge, hosting booth, and an entrance-doorway detail that is not a repeat of the hero.
+5. Catering copy is given more of the row (text column is now the larger share, measure up to 56ch). The 390 layout was tightened: hero crop and height, feature cards capped at 320px, gallery stacked at 320px, full-width primary buttons, and extra footer space above the action bar.
+6. `CREDITS.md` records every image, its post URL, its owner, and permission status. This changelog replaces the stale v7 file that was copied into the folder.
+7. WCAG 2.2 checks (contrast, focus, dialogs, reduced motion, target size) and a Critiquito-style self-check were run on the finished page; fixes are listed below.
+
+## Images
+
+Nine real photographs, listed with sources in `CREDITS.md`. The hero is Cognition Design Studio’s dusk entrance from 12 December 2025, chosen because it is the only landscape, high-resolution frame with the Grin Table sign fully legible. It dissolves into the beige so the headline and a tomato Reserve button sit on the paper below.
+
+## Copy
+
+Existing site copy is kept where it fits (headline, lede, the four typographic dishes, reviews, catering and banquet body, team, careers intro, reserve, footer). New short lines are the two Instagram captions used as dish descriptions, and the “[PLACEHOLDER] Open role title” rows. No other copy was invented.
+
+## Behaviour kept from v7
+
+Opening veil (with reduced-motion skip and keyboard/pointer skip), custom calendars, catering and banquet dialogs, the smoke reveal on those dialogs and on Reserve, and front-end-only form handling. The new banquet widget (date, guests, mobile) validates on the page and passes the three answers into the existing event dialog; nothing is submitted.
+
+## Accessibility fixes in this pass
+
+- Text and button contrast rechecked against WCAG 2.2 AA (see the report). Tomato Reserve buttons keep jungle-900 type (5.69:1).
+- `[CONFIRM]` markers are 13px, not 11px.
+- Text links and the dialog Close control meet the 24px / 44px target floors.
+- Opening a dialog focuses the first control; closing still returns focus. The mobile menu traps Tab and focuses the first link when it opens.
+- `scroll-margin-top` keeps focused targets clear of the sticky header.
+- Reduced motion still skips the veil and the hero settle, and shows the page at once.
+
+## Not done / still open
+
+Listed in the handoff: [CONFIRM] and [PLACEHOLDER] items, third-party photo permission, and the soft reel-cover sources. An independent Critiquito pass by the critique bot itself has not been run; the self-check in this pass used Critiquito’s severity scale.
+
+## Measured checks (7 December 2026, Asia/Dubai)
+
+Layout
+- Dish feature titles share a baseline at y = 1579 px on a 1440-wide viewport. Photographs are both 320 × 400 CSS pixels (4:5).
+- Document scroll width equals the viewport at 1440 and at 390 (no horizontal overflow).
+
+Contrast (WCAG 2.2 AA)
+- Hero title 10.04:1, body 14.04:1, muted text 6.91:1, labels 10.04:1, all on ivory #FBF6EC.
+- Tomato Reserve button, jungle-900 type: 5.69:1 at 14 px / 600 (passes 4.5:1).
+- [CONFIRM] chip 6.01:1. Footer peach headings 10.07:1, cream body 12.44:1 on jungle-800.
+
+Focus, dialogs, motion, targets
+- First Tab reaches the skip link and, during the intro, dismisses the veil.
+- Catering and banquet dialogs open with the first field focused, trap Tab, close on Escape, and return focus to the opener.
+- The banquet widget carries date, guests and mobile into the event dialog; nothing is submitted.
+- prefers-reduced-motion: no veil class, veil is display:none, hero type is visible at once.
+- The page remains visible if JavaScript is off.
+- Interactive controls measured at or above 24 × 24 px (text links) and 44 × 44 px (buttons, Close, nav, date).
+
+Self-check (Critiquito scale)
+- Blockers found and fixed in this pass: misaligned dish titles; 390 px horizontal overflow from a nowrap [CONFIRM] line and reserve smoke; dialog Tab leak and focus not returning to the opener.
+- No remaining blockers on the preview.
+- Worth-fixing items left are content, not layout: third-party and guest-photo permission, missing menu / team / careers pages, and placeholder job titles.
+
+## 7 December 2026, later pass (Asia/Dubai) — careers and own-photo swap
+
+Still a local preview only. home-v7 and the live site were not touched.
+
+- Careers stays in the page and in the nav, with its heading and intro kept. The three placeholder job rows and the visible [CONFIRM] careers-page note are gone. In their place: one short invitation line (marked [PLACEHOLDER] in an HTML comment only) and a “Work with Grin Table” outline button that calls 095264 48899, the number already used on the site. There is no mailto or WhatsApp link on the site, and no general enquiry dialog, so the existing telephone number is the contact.
+- The three third-party photographs (hero, lounge, entrance) by Cognition Design Studio / @turtlearts_photography were replaced with frames from @grintable_restaurant’s own reels, as listed in CREDITS.md. The hero is a 1280×720 video frame, cropped to 1240×618. The new lounge and entrance are different frames from one 720×1280 reel, cropped to 4:5. No Cognition image is referenced in the HTML or CSS.
+- Alt text, CREDITS.md and this changelog were updated. The rest of the v8 design and copy is unchanged.
+
+## 7 December 2026, afternoon (Asia/Dubai) — hero A vs B, and the fading nav
+
+Still a local preview only. A rollback copy of the previous v8 is at `/workspace/green-table/home-v8-prev2/`.
+
+- Hero comparison: candidate A is the first-draft dusk storefront (`DSKm9LKklT8.jpg`, 1440×960). Candidate B is Jafer’s iPhone screenshot of the night facade, cropped to 1320×2270 to remove the status bar, the expand icon and the Add-comment bar. Both were rendered in the v8 layout at 1440 and 390 (`screenshots/hero-compare-A-1440.png`, `-A-390`, `-B-1440`, `-B-390`). **A wins** (see the handoff for the reason). The family-meal reel frame is no longer the hero; it remains in the prev2 backup.
+- The top navigation no longer sits on a hard ivory bar over the photo. Over the hero it uses a soft charcoal scrim (`--nav-scrim-from/mid/to`) and ivory type plus the on-dark lockup. After the hero it becomes the solid ivory bar with the on-light lockup and a light shadow, in 220ms, with no layout shift. `prefers-reduced-motion` drops the transition. Focus rings stay visible (2px, currentColor). Tokens are in v8.css for later tuning.
+- CREDITS.md notes the third-party hero and the [CONFIRM permission] line.
+
+## 7 December 2026, later afternoon (Asia/Dubai) — nav scrim spec and Critiquito GT-018–027
+
+Still a local preview only. Nothing was published, deployed or pushed.
+
+- The nav follows figma bro’s 7 December candidate A spec: the charcoal scrim is painted on `header::before`, holds full alpha through the bar (`--nav-scrim-hold`: 88 / 72 / 64 px) and fades to 0 at `--nav-scrim-h` (140 / 120 / 112). Tokens: `--nav-scrim-from: rgba(18,16,14,.64)`, `--nav-fg: #FBF6EC`. Over the hero the peach on-dark lockup and ivory type sit on the scrim. There is no `backdrop-filter`.
+- On scroll, the bar becomes solid ivory `#FBF6EC` with jungle type and the specified shadow, in 220ms `cubic-bezier(.2,.8,.2,1)`. The flip happens once `.hero-photo`’s top is `<= -80` px (or the menu is open). Ivory is transitioned as `background-color` from zero-alpha ivory (not the `transparent` keyword, which interpolates through black). The gradient is never transitioned into a solid. `prefers-reduced-motion` still sets `transition: none`.
+- GT-018: the dish-card subgrid / `grid-row: 1 / span 4` rule is scoped to `min-width: 721px`. At 720, 390 and 320 the cards stack with `grid-row: auto` and no subgrid, and no longer overlap.
+- GT-019: the mobile-menu Reserve is tomato `#FF634A` with jungle-900 type, full width, `min-height: 52px`.
+- GT-022: at desktop the hero is shifted 56px left (`width: calc(100% + 56px); margin-left: -56px`) and sits at `object-position: 50% 68%`, so the pale left wall sliver is gone and the portal lintel is in frame. The sign letters stay whole and clear of the beige fade. The source asset was not recropped.
+- GT-023: at 390 and 320 the crop is `object-position: 22% 68%` (chosen by eye over the spec’s `28% 72%`) with a slightly taller photo (`clamp(300px, 52svh, 440px)`), so more of the portal is visible and the sign stays out of the muddy part of the fade.
+- GT-024: a compact header Reserve sits to the left of the hamburger from 1100px down to and including 720px. Below 720px it is in the menu only.
+- GT-025: the `[CONFIRM]` chip under “Chef’s recommendation” sits on its own line and no longer overlaps “Pidi Kozhi Porichathu”.
+- GT-026: “See the menu” has a 44px hit area.
+- GT-027: the header Reserve uses a peach focus ring in the scrim state, distinct from its ivory border; the jungle ring on the solid bar is unchanged.
+- Official screenshots in `screenshots/` were retaken (1440 and 390 hero and full page, 1440 scrolled, a 110ms mid-fade frame, and dish shots at 390 and 320). Overflow is still 0 at 1440, 390 and 320.
+
+## 7 December 2026, evening (Asia/Dubai) — GT-023 crop nudge and GT-028 chip
+
+Still a local preview only. Nothing was published, deployed or pushed.
+
+- GT-023: at 390 and 320 the hero crop is `object-position: 18% 68%` (moved from 22% 68%, chosen by eye). The leftover arcade sliver past the right-hand window frame is gone; the portal niche and the sign letters stay whole.
+- GT-028: the `[CONFIRM]` chip is `flex-basis: auto; width: max-content; align-self: flex-start`, so it is a compact label (~88 px) rather than a full-width dashed bar at 720 and 390. At 1440 it still sits on its own line and does not overlap “Pidi Kozhi Porichathu”.
+- Retaken: `screenshots/v8-mobile-390-hero.png`, `v8-mobile-320-hero.png`, `v8-mobile-390-dishes.png`, `v8-desktop-1440-hero.png`. No horizontal overflow at 1440, 390 or 320.
+
+## 8 December 2026 (Asia/Dubai) — homepage restructured into eight sections
+
+Still a local preview only. Nothing was published, deployed or pushed. Rollback copy: `/workspace/green-table/home-v8-prev3/`. Served at http://127.0.0.1:8792/index.html.
+
+**Section order as built:** 1 Hero (untouched) · 2 Signature Dishes (`#dishes`) · 3 Customer Reviews (`#reviews`) · 4 Restaurant (`#restaurant`) · 5 Catering (`#catering`) · 6 Banquet Booking (`#banquets`) · 7 Behind the Team (`#team`, with “Women of Grin Table”) · 8 Careers (`#careers`). The existing Reserve section and footer stay after Careers because the header and menu Reserve buttons point to `#reserve`.
+
+- Generated by `tools/build_v9_sections.py` (spliced into `index.html`); new styles in `styles/v9.css` (loaded last); `scripts/main.js` gained the image-slot loader, placeholder-link handler and the reviews carousel.
+- **Removed or replaced:** the two-card dish pair and the typographic dish list (list moved into the “Also on the menu” note and “See all dishes”); “Notes from the table” quote pair (replaced by the carousel); the Gallery section (replaced by Restaurant, reusing the same four photos); the split catering/team block (now two sections); the old banquet widget with phone and guest-count fields (replaced by date, guests, occasion); the Careers `.roles` list that was hidden is now shown with three [PLACEHOLDER] roles. Nav: Gallery → Restaurant; footer gets a Restaurant link.
+- **Signature Dishes:** featured Chef’s Special (dish-01, [CONFIRM]), a curated grid of 8 (dish-03, 02, 18, 07, 17, 09, 06, 14), then a native `<details>` “See all dishes” with grouped scroll-snap rails (Kerala plates, Starters and mains, Desserts, Drinks). 4 → 2 → 1 columns; on mobile the grid becomes 112px-thumbnail rows.
+- **Reviews:** accessible carousel (region + aria-roledescription, scroll-snap swipe, 48px prev/next with aria-disabled, ArrowLeft/Right/Home/End on the focusable track, live “Review N of 10” counter, progress bar, no autoplay, no smooth scrolling under reduced motion). Ten featured reviewers; quote, date and photo are [PLACEHOLDER] until the screenshots land.
+- **Team:** existing chef still as the lead, two B&W chef slots, and a Women of Grin Table panel of eight 4/5 slots with one shared warm grade (sepia/saturation filter plus a peach multiply overlay) and an offset mosaic; two columns on mobile. No captions or names (none sourced); a [CONFIRM] staff-consent note.
+- **Fixes from my own check:** hidden-width grid in “See all dishes” that stretched the page to 1448px (grid column `minmax(0,1fr)`); rating line stacking; mobile placeholder labels wrapping; Careers rows centred on mobile; inline text links now 44px tall. Verified: no horizontal overflow at 1440, 1024, 720, 390, 320; carousel keys and buttons; banquet widget hands date/guests/occasion to the enquiry dialog; no duplicate ids.
+- **Tools:** `tools/prep_images.py` crops/optimises the owner photos into the slots once they are on the box (edit its `CROPS` first); `tools/shoot_v9.py`, `tools/shoot_v9_sections.py`, `tools/test_v9.py`.
+- **CREDITS.md:** hero line now reads “permission confirmed by Jafer, 8 Dec 2026”; added the 20 dishes, review photos, team and women photos, the Times of India source and the unused toddler photo.
+- **Known limit:** the dish, review and team photos were not on the box when this was built (searched at 11:50, 11:55 and 12:02). Slots auto-fill when the files appear. Until then the console logs one 404 per empty slot (the loader probes for the file); this stops once the photos are in.

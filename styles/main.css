@@ -90,16 +90,8 @@ button,input,select{font:inherit;color:inherit}
 .js.is-loaded .hero-actions{transition-delay:380ms}
 .js.is-loaded .hero-hours{transition-delay:460ms}
 
-/* ---------- Brush-stroke edges (GT-002) ---------- */
-:root{--edge-h:clamp(36px,4.4vw,64px)}
-.has-edge{position:relative;z-index:1}
-.has-edge::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--edge-h);background:var(--edge-fill,currentColor);-webkit-mask:var(--brush-a) center bottom/100% 100% no-repeat;mask:var(--brush-a) center bottom/100% 100% no-repeat;pointer-events:none}
-.edge-b::before{-webkit-mask-image:var(--brush-b);mask-image:var(--brush-b)}
-.edge-c::before{-webkit-mask-image:var(--brush-c);mask-image:var(--brush-c)}
-.catering{--edge-fill:var(--color-bg-warm)}
-.banquet{--edge-fill:var(--color-bg-brand-deep)}
-.team{--edge-fill:var(--color-bg)}
-.site-footer{--edge-fill:var(--color-bg-brand-deep)}
+/* v7: brush-stroke edges removed (edges.css deleted) */
+:root{--edge-h:0px}
 
 /* ---------- Reserve (GT-001) ---------- */
 .reserve{background:var(--color-bg-alt);padding:clamp(64px,6vw,96px) 0;scroll-margin-top:90px}

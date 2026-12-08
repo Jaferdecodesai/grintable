@@ -1,0 +1,452 @@
+/* Grin Table home v8: follows client spec 3.2 (hero, dishes, reviews, gallery, catering, banquet, team, careers).
+   Builds on v7: beige ground, jungle type and hairlines, Marcellus + Albert Sans, no illustrations, no cards.
+   Every photograph is 4:5 portrait except the hero; all share the v7 edge dissolve. */
+
+:root{--header-h8:88px;--photo-fade:7%}
+
+/* ---------- Header: one quiet row, logo left, small caps nav ---------- */
+.site-header,.site-header.is-compact{box-shadow:0 1px 0 var(--v7-rule)}
+.site-header .header-inner,.site-header.is-compact .header-inner{flex-direction:row;justify-content:space-between;gap:var(--space-8);padding-top:0;padding-bottom:0;min-height:var(--header-h8)}
+.site-header .brand-full{display:none}
+.site-header .brand-compact{display:block;height:60px}
+.header-spacer{height:var(--header-h8)}
+.nav-row{gap:clamp(20px,2.4vw,40px)}
+
+/* ---------- Hero: full-width photograph, dissolving into the beige, then type ---------- */
+.hero{display:block;min-height:0;padding:0;text-align:center;overflow:hidden}
+.hero-photo{margin:0;position:relative;width:100%;height:clamp(360px,min(57svh,46vw),660px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 96%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 74%;display:block;filter:saturate(.9) sepia(.04);transform-origin:50% 60%}
+.hero-inner{margin-top:calc(-1 * clamp(24px,3.4vw,48px));position:relative;z-index:1;padding-top:0;padding-bottom:var(--v7-section)}
+.hero-title{font-size:clamp(2.75rem,1.1rem + 4.6vw,5.25rem);line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero-lead{margin:clamp(20px,2vw,28px) auto 0;max-width:46ch}
+.hero-actions{margin-top:clamp(28px,3vw,40px);gap:var(--space-8)}
+.btn-hero{min-height:56px;padding:0 40px;font-size:14px;letter-spacing:.14em;background:var(--gt-tomato-500);border-color:var(--gt-tomato-500);color:var(--gt-jungle-900)}
+.btn-hero:hover{background:var(--btn-primary-bg-hover);border-color:var(--btn-primary-bg-hover);color:var(--gt-jungle-900)}
+.js [data-enter]{opacity:0}
+.js.is-loaded [data-enter]{opacity:1}
+/* quiet entrance: photo settles from 1.06 to 1 while the curtain lifts */
+.has-veil .hero-photo img{animation:hero-settle 2800ms var(--ease-curtain) 1300ms both}
+@keyframes hero-settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+.js.has-veil.is-loaded .hero-title{transition-delay:1600ms}
+.js.has-veil.is-loaded .hero-lead{transition-delay:1700ms}
+.js.has-veil.is-loaded .hero-actions{transition-delay:1800ms}
+
+/* ---------- Photographs: 4:5, edge dissolve, warm and slightly quiet ---------- */
+.photo img{aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--photo-fade),#000 calc(100% - var(--photo-fade)),transparent 100%),linear-gradient(180deg,transparent 0,#000 var(--photo-fade),#000 calc(100% - var(--photo-fade)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--photo-fade),#000 calc(100% - var(--photo-fade)),transparent 100%),linear-gradient(180deg,transparent 0,#000 var(--photo-fade),#000 calc(100% - var(--photo-fade)),transparent 100%)}
+
+/* ---------- Section rhythm ---------- */
+.dishes,.reviews,.gallery,.catering,.banquet,.team{padding:var(--v7-section) 0}
+.section-head{margin-bottom:var(--space-16)}
+.section-head--center .lead{max-width:48ch;margin-top:var(--space-6);color:var(--gt-ink-900);font-size:1.0625rem;line-height:1.75}
+.tbc{font-size:11px;vertical-align:middle;margin-inline-start:6px}
+
+/* ---------- 2. Dishes: two photographs, then the typographic menu ---------- */
+.dish-feature{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:clamp(32px,5vw,80px);justify-content:center;margin-bottom:var(--space-16)}
+.dish-card{display:flex;flex-direction:column;gap:var(--space-3)}
+.dish-card .photo{margin-bottom:var(--space-4)}
+.dish-card .dish-name{font-size:clamp(1.5rem,1.2rem + .8vw,1.875rem)}
+.dish-card .dish-desc{max-width:34ch}
+.pick{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gt-jungle-600);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.pick::before{content:"";width:20px;height:1px;background:var(--gt-jungle-600)}
+.dish-card:not(:first-child) .dish-name{margin-top:calc(12px + 1.4em)}
+.dish-list{margin-top:0}
+
+/* ---------- 3. Reviews: two quotes ---------- */
+.reviews{border-top:1px solid var(--v7-rule)}
+.reviews>.wrap::before{display:none}
+
+/* ---------- 4. Gallery: three 4:5 plates in one aligned row ---------- */
+.gallery{padding-top:var(--v7-section)}
+.gallery-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);max-width:1120px;margin-inline:auto}
+.gallery-row li{margin:0}
+
+/* ---------- 5/7. Split blocks: one photograph beside the words ---------- */
+.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(48px,8vw,128px);align-items:center;max-width:1120px}
+.split--flip{grid-template-columns:6fr 5fr}
+.split--flip .split-media{order:2}
+.split-media{max-width:440px;width:100%;justify-self:center}
+.split-copy{display:flex;flex-direction:column;align-items:flex-start}
+.split-copy .h2{margin-bottom:var(--space-6);max-width:14ch;text-align:left}
+.split-copy .label{justify-content:flex-start}
+.split-copy p:not(.label){max-width:44ch;line-height:1.75;color:var(--gt-ink-900)}
+.catering .catering-copy{display:none}
+.catering .wrap.split{max-width:1120px}
+.catering .h2{margin-inline:0;max-width:14ch}
+.catering .lead{margin-inline:0;max-width:44ch}
+.split-copy .facts{margin:var(--space-8) 0 var(--space-12);max-width:420px;width:100%}
+.split-copy .btn{margin-top:var(--space-8);align-self:flex-start}
+.catering .split-copy .btn{margin-top:0}
+.split-copy .tbc{margin:12px 0 0}
+.team .split-copy>.btn+.tbc{margin-inline-start:0}
+
+/* ---------- 6. Banquet: quick widget, then three package rows ---------- */
+.banquet{border-top:1px solid var(--v7-rule)}
+.banquet-stack{display:flex;flex-direction:column;align-items:center}
+.banquet .section-head{margin-bottom:var(--space-12)}
+.bq-widget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:var(--space-4);align-items:end;width:100%;max-width:1040px;text-align:left}
+.bq-widget .field-submit .btn{height:var(--field-h);white-space:nowrap}
+.bq-widget .booking-status{grid-column:1/-1;margin:0;min-height:1.4em;color:var(--gt-ink-600)}
+.packages-wrap{width:100%;max-width:760px;margin-top:var(--space-16)}
+.tbc-line{font-size:var(--fs-small);color:var(--gt-ink-600);margin-bottom:var(--space-4);text-align:center}
+.banquet .packages-wrap .packages{margin-top:0}
+.banquet-cta{display:none}
+
+/* ---------- 7. Team ---------- */
+.team{border-top:1px solid var(--v7-rule)}
+.team>.wrap::before,.catering>.wrap::before,.banquet>.wrap::before,.gallery>.wrap::before,.dishes>.wrap::before{display:none}
+.dishes,.gallery,.catering{border-top:1px solid var(--v7-rule)}
+.hero+.dishes{border-top:0}
+
+/* ---------- 8. Careers: slim list ---------- */
+.careers{padding:var(--v7-section) 0;border-top:1px solid var(--v7-rule)}
+.careers-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:end;margin-bottom:var(--space-12)}
+.careers-head p{max-width:44ch;color:var(--gt-ink-900)}
+.careers .label{margin-bottom:var(--space-3)}
+.roles{border-top:1px solid var(--v7-rule-strong)}
+.roles li{display:flex;justify-content:space-between;gap:var(--space-8);padding:20px 0;border-bottom:1px solid var(--v7-rule);font-size:1.0625rem;color:var(--gt-ink-900)}
+.roles li span:last-child{color:var(--gt-ink-600);font-size:var(--fs-small);letter-spacing:.08em;text-transform:uppercase}
+.careers-foot{margin-top:var(--space-8);display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.careers-foot .tbc{margin:0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .site-header .header-inner,.site-header.is-compact .header-inner{justify-content:center;min-height:72px}
+  .site-header .brand-compact{height:52px}
+  .header-spacer{height:72px}
+  .bq-widget{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bq-widget .field-submit{grid-column:1/-1}
+  .bq-widget .field-submit .btn{width:100%}
+}
+@media (max-width:960px){
+  .split,.split--flip{grid-template-columns:1fr;gap:var(--space-12)}
+  .split--flip .split-media{order:0}
+  .split-media{max-width:360px;justify-self:start}
+  .careers-head{grid-template-columns:1fr;gap:var(--space-4)}
+  .gallery-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media (max-width:720px){
+  :root{--photo-fade:6%}
+  .site-header .header-inner,.site-header.is-compact .header-inner{min-height:64px}
+  .site-header .brand-compact{height:48px}
+  .header-spacer{height:64px}
+  .hero-photo{height:clamp(320px,56svh,520px)}
+  .hero-photo img{object-position:30% 70%}
+  .hero-inner{margin-top:-36px}
+  .hero-title{font-size:clamp(2.5rem,11.5vw,3.25rem)}
+  .hero-actions{flex-direction:column;gap:var(--space-4);width:100%}
+  .hero-actions .btn{width:100%}
+  .dish-feature{grid-template-columns:1fr;gap:var(--space-12);margin-bottom:var(--space-12)}
+  .dish-card:not(:first-child) .dish-name{margin-top:0}
+  .gallery-row{grid-template-columns:1fr;gap:var(--space-8);max-width:360px}
+  .split-media{max-width:none;justify-self:stretch}
+  .bq-widget{grid-template-columns:1fr}
+  .roles li{flex-direction:column;gap:4px}
+  .split-copy .btn{width:100%}
+  .careers-foot{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .has-veil .hero-photo img,.hero-photo img{animation:none!important}
+  .js [data-enter]{opacity:1}
+}
+/* v8 finishing pass: alignment, spacing, gallery measure, catering width, mobile, a11y. */
+
+/* Tight gap under the hero: one section rhythm, not two stacked. */
+.hero-inner{padding-bottom:clamp(40px,4.5vw,64px)}
+.hero + .dishes{padding-top:clamp(32px,3.5vw,56px);border-top:0}
+@media (max-width:720px){
+  .hero-inner{margin-top:-28px;padding-bottom:var(--space-12)}
+  .hero + .dishes{padding-top:var(--space-8)}
+}
+
+/* Dish feature: equal 4:5 images, a reserved marker row so titles share a baseline. */
+.dish-feature{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:clamp(32px,4vw,64px);justify-content:center;margin-bottom:var(--space-16);align-items:start}
+.dish-card{display:grid;grid-template-rows:auto auto auto auto;gap:var(--space-3);align-content:start}
+.dish-card .photo{margin:0 0 var(--space-3)}
+.dish-card .dish-name{font-size:clamp(1.5rem,1.2rem + .8vw,1.875rem);margin:0}
+.dish-card .dish-desc{max-width:34ch;margin:0}
+.pick{min-height:1.5em;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gt-jungle-600);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.pick--empty{visibility:hidden}
+.dish-card:not(:first-child) .dish-name{margin-top:0}
+
+/* Typographic menu sits quietly under the two photographs. */
+.dish-menu{max-width:720px;margin:0 auto}
+.dish-menu .dish-row{grid-template-columns:minmax(0,4.5fr) minmax(0,6fr);padding:clamp(18px,2vw,26px) 0}
+.dish-menu .dish-name{font-size:clamp(1.25rem,1.1rem + .4vw,1.5rem);letter-spacing:0}
+.dish-menu .dish-desc{font-size:.9375rem;line-height:1.65}
+.dishes-foot{margin-top:var(--space-12);display:flex;justify-content:center;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+
+/* Gallery: 2×2 at a modest measure so 640px reel covers are never upscaled (312 CSS px × 2 = 624). */
+.gallery-row{display:grid;grid-template-columns:repeat(2,minmax(0,312px));gap:32px;justify-content:center;max-width:656px;margin-inline:auto}
+.gallery-row li{margin:0;min-width:0}
+.gallery-row .photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+
+/* Catering / team: give the words more of the row. */
+.split{grid-template-columns:minmax(220px,38%) minmax(0,1fr);gap:clamp(40px,6vw,96px);max-width:1200px;margin-inline:auto}
+.split--flip{grid-template-columns:minmax(0,1fr) minmax(220px,38%)}
+.split-media{max-width:400px;width:100%;justify-self:start}
+.split--flip .split-media{justify-self:end}
+.split-copy p:not(.label){max-width:56ch}
+.catering .wrap.split{max-width:1200px}
+.catering .h2,.split-copy .h2{max-width:16ch}
+.catering .lead{max-width:56ch}
+.split-copy .facts{max-width:36rem}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:var(--space-8)}
+.split-copy .cta-row .btn{margin-top:0}
+
+/* Markers stay readable (13 px floor) and don't look like body copy. */
+.tbc{font-size:13px;line-height:1.3;margin-inline-start:0}
+
+/* Target size and focus: 24 px floor (WCAG 2.5.8), ring not hidden by the header. */
+.text-link{min-height:24px;padding-top:4px;padding-bottom:6px}
+.primary-nav a{min-height:44px;display:inline-flex;align-items:center}
+.dialog-close{min-height:44px;min-width:44px;padding:10px 12px}
+html{scroll-padding-top:96px}
+:target,:focus-visible{scroll-margin-top:96px}
+
+@media (max-width:960px){
+  .split,.split--flip{grid-template-columns:1fr;gap:var(--space-12)}
+  .split-media,.split--flip .split-media{max-width:360px;justify-self:start}
+}
+@media (max-width:720px){
+  .dish-feature{grid-template-columns:minmax(0,320px);justify-content:center;gap:var(--space-12);margin-bottom:var(--space-12)}
+  .dish-menu .dish-row{grid-template-columns:1fr;gap:var(--space-2)}
+  .gallery-row{grid-template-columns:minmax(0,320px);gap:var(--space-8);max-width:320px}
+  .split-media,.split--flip .split-media{max-width:none;justify-self:stretch}
+  .cta-row{width:100%}
+  .cta-row .btn{width:100%}
+  .hero-photo{height:clamp(300px,52svh,440px)}
+  .hero-photo img{object-position:18% 68%}
+  .hero-actions{gap:var(--space-6)}
+  .dishes-foot,.careers-foot{flex-direction:column;align-items:center;text-align:center;gap:var(--space-3)}
+  .careers-foot{align-items:flex-start;text-align:left}
+  .bq-widget .btn{width:100%}
+  /* Keep the floating bar from sitting on top of the last form button */
+  .site-footer{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  .has-veil .hero-photo img,.hero-photo img{animation:none!important;transform:none}
+  .js [data-enter],.js.has-veil [data-enter]{opacity:1;transform:none}
+}
+
+
+/* Overflow and marker wrapping (finishing pass). GT-025: [CONFIRM] on its own line. */
+html,body{overflow-x:clip}
+.reserve{overflow-x:clip}
+.tbc{white-space:normal;max-width:100%}
+.pick{min-height:0;align-items:flex-start;flex-wrap:wrap}
+.pick .tbc{flex-basis:auto;width:max-content;align-self:flex-start;white-space:nowrap}
+@media (max-width:720px){
+  .site-footer .btn{white-space:nowrap;padding-inline:16px}
+}
+
+/* Equal baselines via subgrid: image, marker, title, description share row heights.
+   GT-018: only in the two-column grid. Under 721 px, auto rows, no subgrid. */
+@media (min-width:721px){
+  .dish-feature{grid-template-rows:auto auto auto auto;row-gap:var(--space-3);column-gap:clamp(32px,4vw,64px);align-items:stretch}
+  .dish-card{display:grid;grid-template-rows:subgrid;grid-row:1 / span 4;gap:0}
+  .dish-card .photo{margin:0 0 var(--space-3)}
+  @supports not (grid-template-rows: subgrid){
+    .dish-card{display:grid;grid-template-rows:auto auto auto auto;grid-row:auto;gap:var(--space-3)}
+  }
+}
+@media (max-width:720px){
+  .dish-feature{grid-template-rows:none;align-items:start}
+  .dish-card{display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;gap:var(--space-3)}
+  .dish-card .photo{margin:0 0 var(--space-3)}
+}
+
+/* Photo swap 7 Dec: hero is a 2:1 dining frame; keep faces above the beige fade. */
+.hero-photo img{object-position:50% 42%}
+@media (max-width:720px){
+  .hero-photo img{object-position:18% 68%}
+}
+
+/* Careers: heading and intro kept; one invitation line and a call button, no job list. */
+.careers-invite{max-width:44ch;color:var(--gt-ink-900);margin:0 0 var(--space-8)}
+.careers-foot{margin-top:0}
+.careers .roles{display:none}
+
+/* ---------- Hero: candidate A (dusk storefront, 1440×960). Sign sits just above the beige fade. ---------- */
+/* GT-022: shift the frame 56px left (hides the pale wall sliver) and sit at 50% 68% so the portal lintel is in view. Sign letters stay whole. */
+.hero-photo img{object-position:50% 68%}
+@media (min-width:721px){
+  .hero-photo img{width:calc(100% + 56px);max-width:none;margin-left:-56px;transform:none;transform-origin:50% 68%;object-position:50% 68%}
+}
+@media (max-width:720px){
+  .hero-photo img{object-position:18% 68%;width:100%;margin-left:0;transform:none;transform-origin:18% 68%}
+}
+
+/* ---------- Nav scrim (figma bro spec, 7 Dec 2026, candidate A) ----------
+   The fade is painted on header::before, taller than the bar: hold full alpha
+   through --nav-scrim-hold (the header height), then fade to 0 by --nav-scrim-h.
+   Do not paint a gradient on the header background itself. */
+:root{
+  --nav-fg:#FBF6EC;
+  --nav-fg-muted:#F6EEDF;
+  --nav-scrim-from:rgba(18,16,14,.64);
+  --nav-scrim-to:rgba(18,16,14,0);
+  --nav-scrim-h:140px;
+  --nav-scrim-hold:88px;
+  --nav-bg-solid:var(--gt-ivory-50);
+  --nav-solid-fg:var(--gt-jungle-600);
+  --nav-shadow:none;
+  --nav-shadow-scrolled:0 1px 0 rgb(0 69 71 / .14),0 8px 24px -12px rgb(16 42 43 / .18);
+  --nav-fade-ms:220ms;
+  --nav-fade-ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width:1100px){
+  :root{--nav-scrim-h:120px;--nav-scrim-hold:72px;--header-h8:72px}
+}
+@media (max-width:720px){
+  :root{--nav-scrim-h:112px;--nav-scrim-hold:64px;--header-h8:64px}
+}
+
+.header-spacer{height:0;display:none}
+
+.site-header,
+.site-header.is-compact{
+  background:none;
+  /* Use zero-alpha ivory, not `transparent` (which interpolates through black). GT-021. */
+  background-color:rgb(251 246 236 / 0);
+  color:var(--nav-fg);
+  box-shadow:var(--nav-shadow);
+  overflow:visible;
+  padding-top:env(safe-area-inset-top,0px);
+  transition:background-color var(--nav-fade-ms) var(--nav-fade-ease),box-shadow var(--nav-fade-ms) var(--nav-fade-ease),color var(--nav-fade-ms) var(--nav-fade-ease);
+}
+.site-header::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:calc(var(--nav-scrim-h) + env(safe-area-inset-top,0px));
+  pointer-events:none;
+  z-index:-1;
+  background:linear-gradient(
+    180deg,
+    var(--nav-scrim-from) 0%,
+    var(--nav-scrim-from) calc(var(--nav-scrim-hold) + env(safe-area-inset-top,0px)),
+    var(--nav-scrim-to) 100%
+  );
+  opacity:1;
+  transition:opacity var(--nav-fade-ms) var(--nav-fade-ease);
+}
+.site-header::after{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
+  background:var(--nav-bg-solid);
+  opacity:0;
+  transition:opacity var(--nav-fade-ms) var(--nav-fade-ease);
+}
+.site-header.is-scrolled,
+.site-header.is-scrolled.is-compact{
+  background:none;
+  background-color:var(--nav-bg-solid);
+  color:var(--nav-solid-fg);
+  box-shadow:var(--nav-shadow-scrolled);
+}
+.site-header.is-scrolled::before{opacity:0}
+/* Ivory is the header background-color (GT-021). Keep ::after inert so two layers don't stack. */
+.site-header::after{opacity:0!important}
+
+.site-header .primary-nav a,
+.site-header .menu-toggle{color:var(--nav-fg)}
+.site-header .header-cta{
+  color:var(--nav-fg);
+  border-color:var(--nav-fg);
+  background:transparent;
+  transition:color var(--nav-fade-ms) var(--nav-fade-ease),background-color var(--nav-fade-ms) var(--nav-fade-ease),border-color var(--nav-fade-ms) var(--nav-fade-ease);
+}
+.site-header .primary-nav a,
+.site-header .menu-toggle{
+  transition:color var(--nav-fade-ms) var(--nav-fade-ease),border-color var(--nav-fade-ms) var(--nav-fade-ease);
+}
+.site-header .header-cta:hover{
+  background:var(--nav-fg);
+  color:var(--gt-ink-900);
+  border-color:var(--nav-fg);
+}
+.site-header.is-scrolled .primary-nav a,
+.site-header.is-scrolled .menu-toggle{color:var(--nav-solid-fg)}
+.site-header.is-scrolled .header-cta{
+  color:var(--nav-solid-fg);
+  border-color:var(--nav-solid-fg);
+}
+.site-header.is-scrolled .header-cta:hover{
+  background:var(--gt-jungle-600);
+  color:var(--gt-ivory-50);
+  border-color:var(--gt-jungle-600);
+}
+
+.site-header .primary-nav a:focus-visible,
+.site-header .header-cta:focus-visible,
+.site-header .brand:focus-visible,
+.site-header .menu-toggle:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+/* GT-027: peach ring on the photo, distinct from the ivory border. Jungle ring once solid. */
+.site-header:not(.is-scrolled) .header-cta:focus-visible{
+  outline-color:var(--gt-peach-300);
+}
+
+/* Lockup swap, same box, no layout shift */
+.brand-marks{display:grid;align-items:center}
+.brand-marks .brand-compact{grid-area:1/1;height:60px;width:auto;display:block}
+.site-header .brand-compact--on-dark{opacity:1}
+.site-header .brand-compact--on-light{opacity:0}
+.site-header.is-scrolled .brand-compact--on-dark{opacity:0}
+.site-header.is-scrolled .brand-compact--on-light{opacity:1}
+.site-header .brand-compact{transition:opacity var(--nav-fade-ms) var(--nav-fade-ease)}
+@media (max-width:1100px){
+  .brand-marks .brand-compact{height:52px}
+}
+@media (max-width:720px){
+  .brand-marks .brand-compact{height:48px}
+}
+
+.mobile-menu{inset:calc(var(--header-h8) + env(safe-area-inset-top,0px)) 0 0}
+
+@media (prefers-reduced-motion:reduce){
+  .site-header,
+  .site-header.is-compact,
+  .site-header::before,
+  .site-header::after,
+  .site-header .primary-nav a,
+  .site-header .header-cta,
+  .site-header .menu-toggle,
+  .site-header .brand-compact{transition:none}
+}
+
+
+/* ---------- Critiquito GT-019, GT-024, GT-026 (7 Dec 2026) ---------- */
+.mobile-menu .btn-primary{
+  background:var(--gt-tomato-500);
+  border-color:var(--gt-tomato-500);
+  color:var(--gt-jungle-900);
+  width:100%;
+  min-height:52px;
+}
+.hero-actions .text-link{min-height:44px;display:inline-flex;align-items:center}
+
+/* GT-024: compact header Reserve beside the hamburger from 1100 px down to 721 px. */
+@media (max-width:1100px) and (min-width:720px){
+  .site-header .nav-row{
+    display:flex;
+    position:absolute;
+    right:calc(var(--gutter) - 12px + 48px + 8px);
+    top:0;
+    bottom:0;
+    align-items:center;
+    gap:0;
+  }
+  .site-header .nav-row .primary-nav{display:none}
+  .site-header .header-cta{display:inline-flex;padding-inline:14px}
+}
+@media (max-width:719px){
+  .site-header .nav-row{display:none}
+}
