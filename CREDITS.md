@@ -58,7 +58,7 @@ Card photos `img/reviews/review-NN-*.webp` are food/venue crops from each review
 Credit: "Google Maps review photo by <name>". **[CONFIRM: permission to use guest reviews, names and photos]**
 Rating "4.7, 2,847 reviews" is from the same screenshots. **[CONFIRM]** the figure on the day of publishing.
 
-## Inside GrinTable (Drive › Restaurants Images)
+## The Restaurant (Drive › Restaurants Images)
 | File | Source | Treatment |
 |---|---|---|
 | `video/kitchen.mp4` + poster | Kitchen.mov | 12 s muted loop, trimmed past baked-in text |

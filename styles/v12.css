@@ -1,0 +1,36 @@
+/* GrinTable home v12 (8 Dec 2026): one ratio per slider so every card is identical; 9:16 event videos
+   (3 across on desktop, carousel on mobile); restaurant = kitchen video + image carousel. */
+.rv-track--media.r45 .rv-card.cx-slide{aspect-ratio:4/5}
+.rv-track--media.r32{--cx-h:clamp(220px,30vw,420px)}
+.rv-track--media.r32 .rv-card.cx-slide{aspect-ratio:3/2}
+.cx-slide img{aspect-ratio:auto}
+.rv-img img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+
+/* Restaurant: video + carousel */
+.rs-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--space-8);align-items:start;margin-top:var(--space-12)}
+.rs-grid .rv-wrap{margin:0;width:100%;min-width:0;max-width:100%}
+.rs-vid{aspect-ratio:9/16;width:100%;position:relative;overflow:hidden;margin:0}
+.rs-vid video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Event videos: 9:16 frames */
+.cx-vids{margin-bottom:var(--space-24)}
+.rv-track--vids{align-items:flex-start}
+.rv-track--vids .rv-card{flex:0 0 78%;display:block;scroll-snap-align:start;min-width:0}
+.evv-fig{margin:0}
+.evv-frame{aspect-ratio:9/16;background:#000;overflow:hidden}
+.evv-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.evv-frame video:focus-visible{outline:2px solid var(--gt-jungle-600);outline-offset:-4px}
+.evv-cap{padding-top:var(--space-4)}
+.evv-cap .evv-title{margin:0 0 var(--space-1)}
+.evv-cap .evv-meta{margin:0}
+@media (min-width:901px){
+  .cx-vids .rv-bar,.cx-vids .rv-progress{display:none}
+  .rv-track--vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8);overflow:visible;scroll-snap-type:none;padding-bottom:0}
+  .rv-track--vids .rv-card{flex:none}
+}
+@media (max-width:1024px){.rs-grid{grid-template-columns:minmax(0,230px) minmax(0,1fr)}}
+@media (max-width:720px){
+  .rs-grid{grid-template-columns:1fr;gap:var(--space-6)}
+  .rs-vid{max-width:320px;margin-inline:auto}
+  .rv-track--media.r32 .rv-card.cx-slide{flex:0 0 82%}
+}

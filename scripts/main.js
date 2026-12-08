@@ -329,3 +329,11 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   const vs = [...document.querySelectorAll('video[data-evv]')];
   vs.forEach(v => v.addEventListener('play', () => vs.forEach(o => { if (o !== v && !o.paused) o.pause(); })));
 })();
+
+// Pause an event video as soon as it leaves view (slide scrolled away, or page scrolled past).
+(() => {
+  const vs = [...document.querySelectorAll('video[data-evv]')];
+  if (!vs.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !e.target.paused) e.target.pause(); }), { threshold: 0.4 });
+  vs.forEach(v => io.observe(v));
+})();

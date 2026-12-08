@@ -1,4 +1,15 @@
-# GrinTable home v11 (8 Dec 2026, Asia/Dubai)
+# GrinTable home v12 (8 Dec 2026, Asia/Dubai)
+
+From Jafer's 7:40 PM feedback on live v11. v11 stays untouched (rollback deployment 37dcc45d).
+
+- One size per slider, enforced in CSS and by re-exported webp (srcset): Signature dishes 4:5, The Restaurant 3:2, Catering photos 4:5, Team 4:5, Reviews photos 4:3, event videos 9:16. Printed text on dish graphics is kept: cover-crop when little is lost, otherwise the whole image sits over a blurred copy of itself.
+- Catering & Banquets: three 9:16 videos side by side on desktop; on mobile they are a carousel (one per slide) using the shared component. A video pauses when its slide leaves view; native controls, sound, one-at-a-time and preload="metadata" kept. Below, a catering photo carousel (all one size), then the unified enquiry form.
+- The Restaurant (was "Inside GrinTable"): kitchen video first in a fixed 9:16 frame, then one carousel, outdoor photos first and interiors after. Desktop: video beside the carousel.
+- Everything else as v11: "GrinTable" one word, no autoplay anywhere, one enquiry form.
+- Self-check fix: the restaurant carousel stretched to 3,900 px inside the desktop grid (margin:auto on a grid item); now width-constrained.
+- QA: no overflow at 1440/1024/720/390/320, no console errors, no 404s, no AA contrast failures; card sizes measured identical per slider at 1440, 1024 and 390.
+
+# Earlier: GrinTable home v11 (8 Dec 2026, Asia/Dubai)
 
 From Jafer's 6:42 PM feedback on live v10. v10 stays untouched (rollback).
 
