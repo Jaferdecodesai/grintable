@@ -1,116 +1,107 @@
-# Image credits — Grin Table home v8
+# Credits and open items — Grin Table home v10 (live build, 8 Dec 2026, Asia/Dubai)
 
-Local preview only. Every photograph is a real Grin Table picture, saved as an optimised webp in `img/`. Instagram media was fetched from public post pages (crawler user-agent) on 7 December 2026 (Asia/Dubai). Reel frames were pulled with ffmpeg from the official video on those posts. No stock or generated images are used. The hero is a Cognition Design Studio photograph, used only because Jafer asked for it to be considered; see the permission line below. No other Cognition images are used on the page.
+All photographs and video below were supplied by Jafer (owner-supplied for Grin Table) in Google Drive folder
+`17OpUf01C90sTJ0cIIEzOadKJFttwD5_Z` on 8 Dec 2026, unless stated. Nothing is stock or generated.
 
-Handle: [@grintable_restaurant](https://www.instagram.com/grintable_restaurant/)
-
-## Used on the page
-
-| File | Section | Source post | Posted by | How it was made | Permission |
-|---|---|---|---|---|---|
-| `img/hero.webp` (1440×960) | Hero | https://www.instagram.com/p/DSKm9LKklT8/ (12 December 2025). Caption credits photography to @turtlearts_photography and interior execution to @desart_interiors. Chosen over the night-facade iPhone screenshot (`hero-cand-B-night-signage.png`) after a side-by-side at 1440 and 390 (see `screenshots/hero-compare-*.png`). | cognition_designstudio, tagging @grintable_restaurant | Full-resolution post still (1440×960). | Third-party photograph; permission confirmed by Jafer, 8 Dec 2026 (the owner / Cognition Design Studio said yes). Jafer asked for it to be considered for the hero on 7 December 2026. |
-| `img/dish-pidi-kozhi.webp` | Signature dishes (feature) | https://www.instagram.com/p/DPgIqHGklzP/ (7 October 2025). Cropped to remove on-image type. | grintable_restaurant | Still from the post. | Own post. No people in frame. |
-| `img/dish-laham-tikki.webp` | Signature dishes (feature) | https://www.instagram.com/p/DR7G8eTEqSt/ (6 December 2025). Cropped to remove on-image type. | grintable_restaurant | Still from the post. | Own post. No people in frame. |
-| `img/gallery-dining-hall.webp` | Gallery | https://www.instagram.com/p/DgnEdCKPFkO/ (6 December 2026). Reel cover, served at 640×800 (not upscaled). | grintable_restaurant | 640 px reel cover. | Own post. **[CONFIRM]** Guests are visible at the tables. |
-| `img/gallery-lounge.webp` (720×900) | Gallery | https://www.instagram.com/reel/DgaQyPczFpt/ (1 December 2026). A frame of the arched dining corner, cropped to 4:5 so the on-video title is not in frame. | grintable_restaurant | Video frame (720×1280 source). | Own post. **[CONFIRM]** Two guests are seated at the table. |
-| `img/gallery-hosting.webp` | Gallery | https://www.instagram.com/p/DgSmJYDTTu2/ (28 November 2026). Reel cover, served at 640×800 (not upscaled). Caption: hosting Kalidas Jayaram and the crew of *Many Many Happy Returns*. | grintable_restaurant | 640 px reel cover. | Own post. **[CONFIRM]** A guest is visible, in profile, at the booth. |
-| `img/gallery-entrance.webp` (720×900) | Gallery | https://www.instagram.com/reel/DgaQyPczFpt/ (1 December 2026). A different frame from the same reel as the lounge, showing the night colonnade. Cropped to 4:5, corner marks removed. This is not a repeat of the lounge frame. | grintable_restaurant | Video frame (720×1280 source). | Own post. No people in frame. |
-| `img/catering-kitchen.webp` | Catering | https://www.instagram.com/p/DTag1fikhJR/ (12 January 2026). Reel cover, cropped in. Caption: hosting Malayalam film director Anil Radhakrishnan Menon. | grintable_restaurant | 640 px reel cover, cropped. | Own post. **[CONFIRM]** A guest (named in the caption) stands beside kitchen staff. |
-| `img/team-chef.webp` | Team | Not Instagram. A still from Grin Table’s own YouTube video `0AifTz3bGao`, already cropped in v7 (`/tmp/chefhi2/k04-22.jpg`) to remove corner logos. | Grin Table / Castle Restaurants (YouTube) | Video still. | Own video still. Chefs are at work. **[CONFIRM]** if a formal release is needed for staff portraits. |
-
-Logo SVGs in `assets/` are the Grin Table brand marks already used on v6 and v7, and stay on the page.
-
-## Replaced in this pass (no longer used)
-
-These third-party photographs by cognition_designstudio / @turtlearts_photography were used in the first v8 draft and have been removed from the page and from `img/`:
-
-- Hero was briefly the family-meal reel `DgelkWnMeDo`; that frame is no longer on the page. The dusk entrance `DSKm9LKklT8` is the hero again, with permission since confirmed by Jafer on 8 Dec 2026.
-- Lounge, previously `https://www.instagram.com/p/DSU46tBk_5M/`
-- Entrance detail, previously `https://www.instagram.com/p/DSC5JnNEvq-/`
-
-## Fetched but not used
-
-Downloaded into `/workspace/green-table/home-v8-work/ig/` or as reel videos in `/tmp/gt-mp4/` while choosing pictures, and not referenced by the page:
-
-- Own graphic posts: `DJzCilJSYhs`, `DU5udsekgbJ`, `DU52YXWkkwi`, `DfZ8BUhS35_`, `DfZ8KVlycGR`, `DfZ8W3cS7Sd`.
-- Own reels reviewed as video: `DghCUW9zWuG`, `DgVDM6uzQgJ`, `DgP8hUQTE0_` (frames not used).
-- Other Cognition Design Studio facade frames remain in the work folder only (`DSC5DjukttV`, `DSC5Py8kruZ`, and the three replaced posts above). They are not linked from the page.
-
-Post metadata is in `/workspace/green-table/home-v8-work/posts.json`.
-
-
-## 8 December 2026 round: owner-supplied photographs and review photos
-
-Photographs below were sent by Jafer on 8 Dec 2026 and live in `/home/box/agent-data/agents/205ae477-9ba1-4eec-b431-5327cfefd15c/attachments/`. **Status on the box when this was written: none of these files were present yet** (searched 11:50, 11:55 and 12:02 Asia/Dubai). The page fills each slot automatically once the optimised file exists at the path shown; nothing here is a stock or generated image.
-
-### Signature Dishes (20 photographs, owner-supplied by Jafer, 8 Dec 2026)
-
-Slot files `img/dishes/dish-NN-<slug>.webp`. Mapping is the parent's reading of the photos; **[CONFIRM] each against the photograph** when it lands.
-
-| Slot | Attachment prefix | Dish (provisional) |
+## Hero
+| File | Source | Permission |
 |---|---|---|
-| dish-01 | 30066bd9 | Signature Shrimps (Chef's Special) |
-| dish-02 | ada1639f | Ayakura Fry |
-| dish-03 | 28b18eae | Pidi Kozhi Porichathu |
-| dish-04 | 3ff55daf | Cream of Tomato Soup |
-| dish-05 | 7f9b72f8 | Basil Pesto (penne) |
-| dish-06 | bde872d6 | Mango Icecream Mojito |
-| dish-07 | 123b58aa | Mango Cheese Cake |
-| dish-08 | 4b03a6ee | Mango Falooda |
-| dish-09 | ce7328ed | Malva Pudding |
-| dish-10 | a4283260 | Curry with rice pancakes (name [CONFIRM]) |
-| dish-11 | 0a418222 | Chakka Varattiyathu with Pappadam and Ice Cream |
-| dish-12 | fb67ea3e | Dosa with sambar and chutneys (name [CONFIRM]) |
-| dish-13 | f80dd0f9 | Neypayasam with Ice Cream |
-| dish-14 | aff5eea9 | Inji Puli Caipirinha (Onam Special) |
-| dish-15 | 09a0659f | Pistachio-chocolate layered cake (name [CONFIRM]) |
-| dish-16 | 446bfbb8 | Mango Baked Yogurt |
-| dish-17 | e5793209 | Mango Mastani |
-| dish-18 | fabff3f3 | Malai Tikka |
-| dish-19 | 18b0f210 | Gold Badam Milk and Butterscotch Ice Cream (Weekend Special) |
-| dish-20 | 1bd956c6 | Mango Litchi Mojito (Weekend Special) |
+| `img/hero.webp` | Dusk storefront photograph (Cognition Design Studio) | Permission confirmed by Jafer, 8 Dec 2026 |
 
-`img/dish-pidi-kozhi.webp` (dish-03 stand-in) and `img/dish-laham-tikki.webp` are earlier project photographs listed above.
-
-### Google Maps review photos (slots `img/reviews/review-NN.webp`)
-
-Each photo is credited as "Google Maps review photo by <name>, permission pending" **[CONFIRM: permission to use guest reviews, names and photos]**. Reviewers featured: TWINKLE (01), Athul k (02), Sajeesh Areeppurath (03), Phoenix (04), Shameel C Azeez (05), Nuhu T (06), sujith mp (07), Liji Sumesh (08), Asiya Nusrath . K (09), Mohammed shan (10).
-
-- Google Maps review photo by TWINKLE, permission pending
-- Google Maps review photo by Athul k, permission pending
-- Google Maps review photo by Sajeesh Areeppurath, permission pending
-- Google Maps review photo by Phoenix, permission pending
-- Google Maps review photo by Shameel C Azeez, permission pending
-- Google Maps review photo by Nuhu T, permission pending
-- Google Maps review photo by sujith mp, permission pending
-- Google Maps review photo by Liji Sumesh, permission pending
-- Google Maps review photo by Asiya Nusrath . K, permission pending
-- Google Maps review photo by Mohammed shan, permission pending
-
-Not used by instruction: reviews by Sely, Ashique Pappan, Saheer T and riswan abdulla; any photo showing a face; avatar images; the "Summarized with Gemini" block.
-
-### Behind the Team (owner-supplied by Jafer, 8 Dec 2026; **[CONFIRM staff consent]** for every photo)
-
-Chef spotlight: `img/team-chef.webp` (existing, see above), `img/team/team-01.webp` (0bae7e8c, black-and-white chef photographing a curry bowl), `img/team/team-02.webp` (cb42c6ea, second angle).
-
-"Women of Grin Table", slots `img/team/women-NN.webp`:
-
-| Slot | Attachment prefix | Shows (provisional) | Crop note |
+## Signature dishes (34 photographs; names read from the text baked into each photo, then cropped out)
+| File | Dish | Placement | Source |
 |---|---|---|---|
-| women-01 | 258ee46e | Woman cook, ladle and steam | none |
-| women-02 | 74258c19 | Woman cook at the pass | none |
-| women-03 | 833f5928 | Woman server, glass and tray | check for guests |
-| women-04 | bb695642 | Woman in Grin Table cap at the counter | none |
-| women-05 | a3ca56ae | Woman server in a vest with a phone | check for guests |
-| women-06 | c5759ce3 | Two women servers with a tray | check for guests |
-| women-07 | 9fa5a037 | Woman server smiling at a table | crop to favour her; skip if a guest face stays prominent |
-| women-08 | 6fe9c3ef | Three women chefs plating | crop out the baked-in "Happy Women's Day" text; drop if not clean |
+| `img/dishes/signature-shrimps-*.webp` | Signature Shrimps | Featured | Drive › Signature dishes › IMG_3966.PNG |
+| `img/dishes/pidi-kozhi-porichathu-*.webp` | Pidi Kozhi Porichathu | First set | Drive › Signature dishes › IMG_3962.PNG |
+| `img/dishes/ayakura-fry-*.webp` | Ayakura Fry | First set | Drive › Signature dishes › IMG_3963.PNG |
+| `img/dishes/malai-tikka-*.webp` | Malai Tikka | First set | Drive › Signature dishes › IMG_3967.PNG |
+| `img/dishes/prawns-kunafa-*.webp` | Prawns Kunafa | First set | Drive › Signature dishes › IMG_3958.PNG |
+| `img/dishes/seafood-platter-*.webp` | Seafood Platter | First set | Drive › Signature dishes › IMG_3972.PNG |
+| `img/dishes/arabic-cold-mezze-plate-*.webp` | Arabic Cold Mezze Plate | First set | Drive › Signature dishes › IMG_3971.PNG |
+| `img/dishes/chattichoru-*.webp` | Chattichoru | First set | Drive › Signature dishes › IMG_3964.PNG |
+| `img/dishes/fish-moilee-*.webp` | Fish Moilee | First set | Drive › Signature dishes › IMG_3957.PNG |
+| `img/dishes/kollam-mutton-curry-*.webp` | Kollam Mutton Curry | See all: kerala | Drive › Signature dishes › IMG_3931.PNG |
+| `img/dishes/chuttulli-meen-tawa-*.webp` | Chuttulli Meen Tawa | See all: kerala | Drive › Signature dishes › IMG_3932.PNG |
+| `img/dishes/fish-chatty-*.webp` | Fish Chatty | See all: kerala | Drive › Signature dishes › IMG_3946.PNG |
+| `img/dishes/beef-coconut-fry-*.webp` | Beef Coconut Fry | See all: kerala | Drive › Signature dishes › IMG_3969.PNG |
+| `img/dishes/paal-kappa-beef-*.webp` | Paal Kappa Beef | See all: kerala | Drive › Signature dishes › IMG_3970.PNG |
+| `img/dishes/poricha-kozhi-*.webp` | Poricha Kozhi | See all: kerala | Drive › Signature dishes › IMG_3950.PNG |
+| `img/dishes/kerala-style-fried-chicken-*.webp` | Kerala Style Fried Chicken | See all: kerala | Drive › Signature dishes › IMG_3952.PNG |
+| `img/dishes/kuttanadan-chicken-roast-*.webp` | Kuttanadan Chicken Roast | See all: kerala | Drive › Signature dishes › IMG_3956.PNG |
+| `img/dishes/dry-koonthal-*.webp` | Dry Koonthal | See all: kerala | Drive › Signature dishes › IMG_3959.PNG |
+| `img/dishes/tawa-fish-*.webp` | Tawa Fish | See all: kerala | Drive › Signature dishes › IMG_3948.PNG |
+| `img/dishes/dosa-breakfast-*.webp` | Dosa with sambar and chutneys | See all: kerala | Drive › Signature dishes › IMG_3809.PNG |
+| `img/dishes/tandoori-chicken-dum-kebab-*.webp` | Tandoori Chicken Dum Kebab | See all: grill | Drive › Signature dishes › IMG_3930.PNG |
+| `img/dishes/threaded-chicken-*.webp` | Threaded Chicken | See all: grill | Drive › Signature dishes › IMG_3933.PNG |
+| `img/dishes/paneer-satay-*.webp` | Paneer Satay with Peanut Sauce | See all: grill | Drive › Signature dishes › IMG_3934.PNG |
+| `img/dishes/szechuan-kung-pao-chicken-*.webp` | Szechuan Kung Pao Chicken | See all: grill | Drive › Signature dishes › IMG_3935.PNG |
+| `img/dishes/tandoori-prawns-*.webp` | Tandoori Prawns | See all: grill | Drive › Signature dishes › IMG_3974.PNG |
+| `img/dishes/pandan-chicken-*.webp` | Pandan Chicken | See all: grill | Drive › Signature dishes › IMG_3961.PNG |
+| `img/dishes/banana-leaf-wrapped-thai-fish-*.webp` | Banana Leaf Wrapped Thai Fish | See all: grill | Drive › Signature dishes › IMG_3975.PNG |
+| `img/dishes/navratan-korma-*.webp` | Navratan Korma | See all: more | Drive › Signature dishes › IMG_3955.PNG |
+| `img/dishes/fattoush-*.webp` | Fattoush | See all: more | Drive › Signature dishes › IMG_3953.PNG |
+| `img/dishes/pasta-escalope-chicken-*.webp` | Pasta Escalope Chicken | See all: more | Drive › Signature dishes › IMG_3978.PNG |
+| `img/dishes/oven-roasted-chicken-*.webp` | Oven Roasted Chicken | See all: more | Drive › Signature dishes › IMG_3979.PNG |
+| `img/dishes/raw-mango-symphony-*.webp` | Raw Mango Symphony | See all: more | Drive › Signature dishes › IMG_3949.PNG |
+| `img/dishes/mango-baked-yoghurt-*.webp` | Mango Baked Yoghurt | See all: sweet | Drive › Signature dishes › IMG_3968.PNG |
+| `img/dishes/pistachio-chocolate-*.webp` | Pistachio Chocolate | See all: sweet | Drive › Signature dishes › IMG_3973.PNG |
 
-Alternates if a main shot fails: a613c708 (crop out the child at the left edge), de259731 (crop out the boy at the right edge).
+## Customer reviews (Google Maps screenshots, Drive › Reviews)
+Quotes are verbatim from Jafer's screenshots, cut at the last complete word before "… more". Reviewers: TWINKLE (01), Athul k (02),
+Sajeesh Areeppurath (03), Phoenix (04), Shameel C Azeez (05), Nuhu T (06), sujith mp (07), Liji Sumesh (08), Asiya Nusrath . K (09),
+Mohammed shan (10). Card photos `img/reviews/review-NN-*.webp` are food/venue crops from each reviewer's own photos, no faces.
+Credit: "Google Maps review photo by <name>". **[CONFIRM: permission to use guest reviews, names and photos]**
+Rating line "4.7, 2,847 reviews" is from the same screenshots. **[CONFIRM]** the figure on the day of publishing.
 
-**Not used: 115d3c79.** It shows a toddler as the focus of the photo and there is no consent.
+## Behind the Team (Drive › Meet the team) **[CONFIRM staff consent]** for every photo
+| File | Source | Use |
+|---|---|---|
+| `img/team/team-lead-*.webp` | Drive › Meet the team › IMG_3815.PNG | used |
+| `img/team/team-02-*.webp` | Drive › Meet the team › IMG_3816.PNG | used |
+| `img/team/women-01-*.webp` | Drive › Meet the team › IMG_3824.PNG | used |
+| `img/team/women-02-*.webp` | Drive › Meet the team › IMG_3820.PNG | used |
+| `img/team/women-03-*.webp` | Drive › Meet the team › IMG_3822.PNG | used |
+| `img/team/women-04-*.webp` | Drive › Meet the team › IMG_3831.PNG | used |
+| `img/team/women-05-*.webp` | Drive › Meet the team › IMG_3830.PNG | used |
+| `img/team/women-06-*.webp` | Drive › Meet the team › IMG_3832.PNG | used |
+| `img/team/women-07-*.webp` | Drive › Meet the team › IMG_3829.PNG | used |
+| `img/team/women-08-*.webp` | Drive › Meet the team › IMG_3827.PNG | used |
+| `img/team/women-alt-*.webp` | Drive › Meet the team › IMG_3834.PNG | on disk, not used |
+| `img/team/women-alt2-*.webp` | Drive › Meet the team › IMG_3819.PNG | on disk, not used |
+| `img/team-chef.webp` | Grin Table's own YouTube video `0AifTz3bGao` still (from v7) | used, team spotlight pair |
 
-### Other sources in the Restaurant section
+## Restaurant and Catering & Banquets (Drive › Restaurants Images, Drive › Catering Services & Banquet Booking)
+| File | Source |
+|---|---|
+| `img/restaurant/exterior-night-*.webp` | Drive › restaurant › IMG_3836.PNG |
+| `img/restaurant/reception-*.webp` | Drive › restaurant › IMG_3939.PNG |
+| `img/restaurant/dining-hall-*.webp` | Drive › restaurant › IMG_3945.PNG |
+| `img/restaurant/booths-*.webp` | Drive › restaurant › IMG_3941.PNG |
+| `img/restaurant/exterior-star-*.webp` | Drive › restaurant › IMG_3835.PNG |
+| `img/restaurant/lounge-*.webp` | Drive › restaurant › IMG_3944.PNG |
+| `img/restaurant/space-*.webp` | Drive › restaurant › IMG_3940.PNG |
+| `img/restaurant/arches-*.webp` | Drive › restaurant › IMG_3942.PNG |
+| `img/catering/decor-*.webp` | Drive › catering › IMG_3919.PNG |
+| `img/catering/cake-*.webp` | Drive › catering › IMG_3924.PNG |
+| `img/catering/table-*.webp` | Drive › catering › IMG_3916.PNG |
 
-- Times of India, Best Open Kitchen Award 2026: from Grin Table's own Instagram posts `DfZ8W3cS7Sd`, `DfZ8KVlycGR`, `DfZ8BUhS35_` (6 November 2026). **[CONFIRM]** exact award wording against the certificate.
-- 4.7 Google rating and 2,847 reviews as shown on Google Maps, quoted from Jafer's screenshots. **[CONFIRM]** the figure on the day of publishing.
+## Video (transcoded with ffmpeg: H.264, no audio, 720p, trimmed loop, faststart; poster frame)
+| File | Source | Status |
+|---|---|---|
+| `video/kitchen.mp4` + poster | Drive › Restaurants Images › Kitchen.mov (trimmed past the baked-in text) | live, Restaurant |
+| `video/conference.mp4` + poster | Drive › Catering… › BusinessConference.mov | live, Catering & Banquets |
+| `home-v10-media/video/birthday.mp4` | Drive › Catering… › Birthday.mov | **held**: adult guest faces, no consent |
+| `home-v10-media/video/outing.mp4` | Drive › Catering… › Outing.mov | **held**: adult guest faces, no consent |
+To add a held clip: copy it into `video/`, then uncomment its line in `EV_MEDIA` in `tools/build_v10.py` and rebuild.
+
+## Hidden on the live page until confirmed (kept here, not shown)
+- Times of India "Best Open Kitchen Award 2026" (from Grin Table's Instagram `DfZ8W3cS7Sd`): **[CONFIRM]** exact wording against the certificate.
+- Team spotlight chef's name and role: **[CONFIRM name, role]**; shown without a name.
+- "Meet Our Team" and full "Careers" pages: **[PLACEHOLDER]** pages don't exist; links removed. Careers points to a call instead.
+- Careers openings: **[PLACEHOLDER]** roles; no roles listed.
+- Banquet package highlights, hall capacity and pricing: **[CONFIRM]**; not shown.
+- Per-dish descriptions: **[CONFIRM]**; names only are shown.
+- "Women of Grin Table" heading and intro line: heading kept as a neutral label **[CONFIRM heading]**; intro line hidden **[CONFIRM]**.
+- Staff names in captions: none shown.
+- Table reservations: removed site-wide (not available now, per Jafer).
+- Enquiry form is front end only: on submit it asks the guest to call 095264 48899. **[CONFIRM]** whether to wire it to WhatsApp or email.

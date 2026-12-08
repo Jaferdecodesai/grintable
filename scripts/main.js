@@ -1,4 +1,4 @@
-// Grin Table home v8 (from v7): quick banquet widget hands over to the banquet dialog; opening veil skip on input; reserve after careers, smoke reveals, enquiry popups, calendar.
+// Grin Table home v10 (8 Dec 2026): no table reservations; one Catering & Banquets enquiry; lazy muted video loops with pause; reviews carousel; calendar.
 document.documentElement.classList.add('js');
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-loaded')));
 
@@ -54,90 +54,17 @@ addEventListener('keydown', e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
+// Quick action bar: shows once the hero CTA has scrolled away, hides over the enquiry form.
 const bar = document.querySelector('.action-bar');
-const heroBtn = document.querySelector('[data-hero-reserve]');
-const reserveSec = document.getElementById('reserve');
+const heroBtn = document.querySelector('[data-hero-cta]');
+const enqForm = document.getElementById('enquiry');
 if (bar && heroBtn && 'IntersectionObserver' in window) {
-  let heroGone = false, inReserve = false;
-  const upd = () => bar.classList.toggle('is-visible', heroGone && !inReserve);
+  let heroGone = false, inForm = false;
+  const upd = () => bar.classList.toggle('is-visible', heroGone && !inForm);
   new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroBtn);
-  new IntersectionObserver(([e]) => { inReserve = e.isIntersecting; upd(); }, { threshold: 0.15 }).observe(reserveSec);
+  if (enqForm) new IntersectionObserver(([e]) => { inForm = e.isIntersecting; upd(); }, { threshold: 0.1 }).observe(enqForm);
 }
-
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-function replay(el, cls) {
-  el.classList.remove(cls);
-  void el.offsetWidth;
-  el.classList.add(cls);
-  clearTimeout(el._smokeTimer);
-  el._smokeTimer = setTimeout(() => el.classList.remove(cls), 1500);
-}
-
-function revealReserve() {
-  if (!reserveSec) return;
-  reserveSec.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    replay(reserveSec, 'is-revealing');
-    const focusTarget = reserveSec.querySelector('input, select, button');
-    if (focusTarget) focusTarget.focus({ preventScroll: true });
-  };
-  if (reduceMotion.matches) { start(); return; }
-  addEventListener('scrollend', start, { once: true });
-  setTimeout(start, 800);
-}
-
-document.querySelectorAll('a[href="#reserve"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    if (!menu.hidden) setMenu(false);
-    revealReserve();
-    history.replaceState(null, '', '#reserve');
-  });
-});
-
-const dialogs = [...document.querySelectorAll('dialog.smoke-dialog')];
-function openDialog(id, opener) {
-  const dlg = document.getElementById(id);
-  if (!dlg) return;
-  dlg._opener = opener || null;
-  if (typeof dlg.showModal === 'function') dlg.showModal();
-  else dlg.setAttribute('open', '');
-  replay(dlg, 'is-revealing');
-  document.body.style.overflow = 'hidden';
-  dlg.setAttribute('tabindex', '-1');
-  const first = dlg.querySelector('input, select, textarea, button:not([data-close-dialog])');
-  (first || dlg).focus({ preventScroll: true });
-}
-function closeDialog(dlg) {
-  if (!dlg) return;
-  const opener = dlg._opener;
-  if (typeof dlg.close === 'function' && dlg.open) dlg.close();
-  else dlg.removeAttribute('open');
-  dlg.classList.remove('is-revealing');
-  document.body.style.overflow = '';
-  if (opener) setTimeout(() => opener.focus(), 0);
-}
-document.querySelectorAll('[data-open-dialog]').forEach(btn => {
-  btn.addEventListener('click', () => openDialog(btn.getAttribute('data-open-dialog'), btn));
-});
-dialogs.forEach(dlg => {
-  dlg.querySelectorAll('[data-close-dialog]').forEach(btn => btn.addEventListener('click', () => closeDialog(dlg)));
-  dlg.addEventListener('click', e => { if (e.target === dlg) closeDialog(dlg); });
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeDialog(dlg); });
-  dlg.addEventListener('close', () => { const o = dlg._opener; if (o) setTimeout(() => o.focus(), 50); });
-  dlg.addEventListener('keydown', e => {
-    if (e.key !== 'Tab' || !dlg.open) return;
-    const els = [...dlg.querySelectorAll('a, button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
-    if (!els.length) return;
-    const first = els[0], last = els[els.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-});
 
 // Calendar: a visible month grid for every date field.
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -277,65 +204,82 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAllCalendars();
 });
 
-function wire(form, statusSel, okMsg, askMsg) {
-  if (!form) return;
-  const status = form.querySelector(statusSel);
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim() || !f.checkValidity());
-    if (bad) {
-      const lab = form.querySelector(`label[for="${bad.id}"]`)?.textContent.toLowerCase() || 'this field';
-      status.textContent = askMsg(lab, bad); bad.focus(); return;
-    }
-    status.textContent = okMsg;
-  });
-}
-wire(document.querySelector('[data-reserve]'), '[data-reserve-status]', 'This form doesn’t send a booking yet. Please call 095264 48899 to reserve a table.', (l, f) => f.validationMessage && f.value ? f.validationMessage : `Please add your ${l} so we can hold the table.`);
-wire(document.querySelector('[data-booking]'), '[data-booking-status]', 'This form doesn’t send a request yet. Please call 095264 48899 to plan your event.', (l, f) => f.validationMessage && f.value ? f.validationMessage : `Please add the ${l} so we can plan your event.`);
-wire(document.querySelector('[data-catering]'), '[data-catering-status]', 'This form doesn’t send a request yet. Please call 095264 48899 to enquire about catering.', (l, f) => f.validationMessage && f.value ? f.validationMessage : `Please add the ${l} so we can plan your catering.`);
-
-// v8 quick banquet widget: front-end only. Validates, then carries the three answers into the full event form.
+// Catering & Banquets enquiry: one form, a segmented choice reveals the matching fields. Front end only.
 (() => {
-  const f = document.querySelector('[data-bq]');
+  const f = document.querySelector('[data-enquiry]');
   if (!f) return;
-  const status = f.querySelector('[data-bq-status]');
+  const status = f.querySelector('[data-enq-status]');
+  const live = f.querySelector('[data-enq-live]');
+  const submit = f.querySelector('[data-enq-submit]');
+  const panels = [...f.querySelectorAll('[data-panel]')];
+  const LABEL = { catering: 'Enquire for Catering', banquet: 'Enquire for Banquet Booking' };
+  const setType = (t, announce) => {
+    panels.forEach(p => {
+      const on = p.dataset.panel === t;
+      p.hidden = !on;
+      p.querySelectorAll('input, select').forEach(el => { el.disabled = !on; });
+    });
+    submit.textContent = LABEL[t];
+    status.textContent = '';
+    if (announce) live.textContent = t === 'banquet' ? 'Showing banquet booking fields' : 'Showing catering fields';
+  };
+  f.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', () => r.checked && setType(r.value, true)));
+  setType(f.querySelector('input[name="type"]:checked').value, false);
+  const clearErr = el => { const p = document.getElementById(el.id + '-err'); if (p) { p.hidden = true; p.textContent = ''; } el.removeAttribute('aria-invalid'); };
+  f.querySelectorAll('input, select').forEach(el => el.addEventListener('input', () => clearErr(el)));
   f.addEventListener('submit', e => {
     e.preventDefault();
-    const bad = [...f.querySelectorAll('[required]')].find(x => !x.value.trim() || !x.checkValidity());
-    if (bad) {
-      const lab = f.querySelector(`label[for="${bad.id}"]`)?.textContent.toLowerCase() || 'this field';
-      status.textContent = bad.validationMessage && bad.value ? bad.validationMessage : `Please add the ${lab} so we can plan your event.`;
-      bad.focus(); return;
+    const req = [...f.querySelectorAll('[required]')].filter(el => !el.disabled);
+    req.forEach(clearErr);
+    const bad = req.filter(el => !el.value.trim() || !el.checkValidity());
+    if (bad.length) {
+      bad.forEach(el => {
+        const lab = (f.querySelector(`label[for="${el.id}"]`)?.firstChild?.textContent || 'this field').trim().toLowerCase();
+        const p = document.getElementById(el.id + '-err');
+        el.setAttribute('aria-invalid', 'true');
+        if (p) { p.textContent = el.value.trim() && el.validationMessage ? el.validationMessage : `Please add the ${lab}.`; p.hidden = false; }
+      });
+      status.textContent = `Please check ${bad.length === 1 ? 'one field' : bad.length + ' fields'}.`;
+      bad[0].focus();
+      return;
     }
-    status.textContent = 'Almost there. Add your name in the next step. Nothing is sent from this preview.';
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-    set('b-date', f.date.value); set('b-guests', f.guests.value); set('b-occasion', f.occasion.value);
-    openDialog('banquet-dialog', f.querySelector('button[type=submit]'));
+    const t = f.querySelector('input[name="type"]:checked').value;
+    status.innerHTML = `Thank you. This form doesn’t send yet, so please call <a href="tel:+919526448899">095264 48899</a> to ${t === 'banquet' ? 'book the banquet hall' : 'plan your catering'}.`;
   });
 })();
 
-
-// ---- 8 Dec 2026 restructure: image slots, reviews carousel, placeholder links ----
-// Image slots: a figure[data-slot][data-src] fills itself when that file exists in img/. No HTML edit needed.
+// Video loops: load and play only in view, muted, with a visible pause button (WCAG 2.2.2).
+// Reduced motion: poster only until the visitor presses play.
 (() => {
-  document.querySelectorAll('figure[data-slot][data-src]').forEach(fig => {
-    const probe = new Image();
-    probe.onload = () => {
-      const img = document.createElement('img');
-      img.src = fig.dataset.src;
-      img.alt = fig.dataset.alt || '';
-      img.width = probe.naturalWidth; img.height = probe.naturalHeight;
-      img.loading = 'lazy'; img.decoding = 'async';
-      fig.replaceChildren(img);
-      fig.classList.remove('ph');
-      fig.classList.add('crisp', 'is-filled');
+  const figs = [...document.querySelectorAll('[data-video]')];
+  if (!figs.length) return;
+  figs.forEach(fig => {
+    const v = fig.querySelector('video');
+    const b = fig.querySelector('[data-video-toggle]');
+    const label = b.querySelector('.visually-hidden');
+    const name = v.getAttribute('aria-label');
+    fig._userPaused = reduceMotion.matches;
+    const load = () => { if (!v.src) { v.src = v.dataset.src; } };
+    const sync = () => {
+      const playing = !v.paused;
+      b.setAttribute('aria-pressed', String(!playing));
+      fig.classList.toggle('is-paused', !playing);
+      label.textContent = (playing ? 'Pause video: ' : 'Play video: ') + name;
     };
-    probe.src = fig.dataset.src;
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    b.addEventListener('click', () => {
+      load();
+      if (v.paused) { fig._userPaused = false; v.play().catch(() => {}); }
+      else { fig._userPaused = true; v.pause(); }
+    });
+    fig._play = () => { if (fig._userPaused) return; load(); v.play().catch(() => {}); };
+    fig._stop = () => { if (!v.paused) v.pause(); };
+    sync();
   });
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target._play() : e.target._stop())), { rootMargin: '120px 0px', threshold: 0.2 });
+  figs.forEach(f => io.observe(f));
 })();
-
-// Links whose target page does not exist yet do not jump to the top.
-document.querySelectorAll('[data-placeholder-link]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
 // Reviews carousel: scroll-snap track, prev/next, arrow keys, no autoplay.
 (() => {
@@ -371,3 +315,6 @@ document.querySelectorAll('[data-placeholder-link]').forEach(a => a.addEventList
   addEventListener('resize', update, { passive: true });
   update();
 })();
+
+// "See all dishes" text link opens the dishes drawer.
+document.querySelectorAll('[data-open-all]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('dx-all'); if (d) d.open = true; }));

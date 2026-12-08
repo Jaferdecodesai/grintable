@@ -1,3 +1,16 @@
+# Grin Table home v10 (live build, 8 Dec 2026, Asia/Dubai)
+
+Built from a copy of home-v8. Deployed to grintable.aqionlabs.ai (Cloudflare Pages project `grintable`) with Jafer's authorisation.
+
+- Removed table reservations everywhere: nav and mobile CTA, hero button, reserve section, footer "Reserve" column and button, action bar, dialogs and JS. Header CTA is now "Enquire"; hero button is "See the menu"; footer column is "Contact".
+- Merged Catering and Banquet Booking into one section, "Catering & Banquets" (`#events`), with its media grid (conference video loop + 3 catering photos + a guest-free exterior shot). Nav: Menu, Restaurant, Catering & Banquets, Team, Careers.
+- One enquiry form at the end of that section: a segmented Catering / Banquet Booking choice reveals the matching fields; shared date (calendar), guests, name and mobile; inline errors; submit label follows the choice. Front end only (asks to call), as before. Removed the v8 quick banquet widget and the two dialogs.
+- Restaurant: mosaic with the kitchen video loop and 4 Drive interiors/exterior. Removed the Instagram gallery photos (guests visible) and the award line pending wording.
+- Video: muted, playsinline, loop, preload none; loads and plays only in view; 44px pause/play button on each (WCAG 2.2.2); reduced motion shows the poster until play.
+- Every image slot now holds a real photo: 34 dishes (featured Signature Shrimps, 8 first-set, rest behind "See all dishes"), 10 review photos, team spotlight, 8 Women of Grin Table photos. WebP with srcset (480 / up to 900 px).
+- No visible [CONFIRM] / [PLACEHOLDER] text; unconfirmed items hidden and listed in CREDITS.md. Removed "Meet Our Team" and Careers page links (pages don't exist).
+- Self-critique fixes: featured dish enlarged to 7/5 split; Women photo 01 recropped so the face isn't cut; section background calmed from peach-300 to peach-100; featured link now opens the dishes drawer.
+
 # Grin Table home v8 (local preview only; not deployed)
 
 Built 7 December 2026 (Asia/Dubai) from a copy of home-v7. home-v7, home-v6, deploy-v6 and github-grintable were not touched. Nothing was published, deployed or pushed.
