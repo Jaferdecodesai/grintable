@@ -724,6 +724,18 @@
 1250
 ]
 ],
+"restaurant/space": [
+[
+"restaurant/space-560.webp",
+560,
+700
+],
+[
+"restaurant/space-1000.webp",
+1000,
+1250
+]
+],
 "restaurant/dining-hall": [
 [
 "restaurant/dining-hall-560.webp",
@@ -731,9 +743,9 @@
 700
 ],
 [
-"restaurant/dining-hall-1000.webp",
-1000,
-1250
+"restaurant/dining-hall-580.webp",
+580,
+725
 ]
 ],
 "restaurant/reception": [
@@ -760,14 +772,14 @@
 1250
 ]
 ],
-"restaurant/space": [
+"restaurant/arches": [
 [
-"restaurant/space-560.webp",
+"restaurant/arches-560.webp",
 560,
 700
 ],
 [
-"restaurant/space-1000.webp",
+"restaurant/arches-1000.webp",
 1000,
 1250
 ]

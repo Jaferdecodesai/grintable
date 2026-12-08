@@ -68,7 +68,7 @@ Rating "4.7, 2,847 reviews" is from the same screenshots. **[CONFIRM]** the figu
 | `img/restaurant/booths-*` | IMG_3941 | cropped to remove the "your table is waiting" line |
 | `img/restaurant/space-*` | IMG_3940 | original, "The Space" text intact |
 | `img/restaurant/exterior-star-*` | IMG_3835 | v13: 4:5 crop holding the whole lit star and sign, first in The Restaurant (also reused in Catering & Banquets) |
-Not used (say "your table is waiting"): IMG_3942, IMG_3944.
+v14: all restaurant slider images are Jafer's re-uploaded 4:5 versions from Drive (modified 8 Dec 17:47 UTC), used as-is, only converted to webp. IMG_3942 (arched wall seating) is now in the slider. IMG_3944 is not in the Drive folder any more.
 
 ## Catering & Banquets (Drive › Catering Services & Banquet Booking)
 | File | Source | Treatment |

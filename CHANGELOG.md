@@ -1,4 +1,13 @@
-# GrinTable home v13 (8 Dec 2026, Asia/Dubai)
+# GrinTable home v14 (8 Dec 2026, Asia/Dubai)
+
+From Jafer's 9:51 PM note: he re-uploaded the restaurant images as 4:5 in the Drive "Restaurants Images" folder; use them as-is, keep the video, show the outdoor image then the image with "space" written on it. v13 stays untouched (rollback deployment e4b227fc).
+
+- All six image files in the Drive restaurant folder were modified 17:47 UTC (21:47 Dubai) on 8 Dec, replacing the earlier versions: IMG_3835, 3939, 3940, 3941, 3942, 3945. IMG_3836 (night exterior) and IMG_3944 are no longer in the folder. All six are 4:5 (0.7999 to 0.8003).
+- The Restaurant slider now uses only Jafer's new set, converted to webp (560 and up to 1000 wide) with no crop and no zoom, aspect ratio kept exactly. IMG_3945 is only 580 px wide, so its largest export is 580 wide (no upscaling).
+- Order: 1 outdoor star exterior (IMG_3835), 2 "The Space" (IMG_3940), 3 dining hall (IMG_3945), 4 reception (IMG_3939), 5 booths (IMG_3941), 6 arched wall seating (IMG_3942, new to the slider).
+- Kitchen video and its layout unchanged. Slider cards stay 4:5 and equal height.
+
+# Earlier: GrinTable home v13 (8 Dec 2026, Asia/Dubai)
 
 From Jafer's 8:07 PM and 8:26 PM feedback on live v12. v12 stays untouched (rollback deployment 29f73b52).
 
