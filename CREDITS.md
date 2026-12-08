@@ -64,10 +64,10 @@ Rating "4.7, 2,847 reviews" is from the same screenshots. **[CONFIRM]** the figu
 | `video/kitchen.mp4` + poster | Kitchen.mov | 12 s muted loop, trimmed past baked-in text |
 | `img/restaurant/dining-hall-*` | IMG_3945 | cropped to remove the "your table is waiting" line |
 | `img/restaurant/reception-*` | IMG_3939 | cropped |
-| `img/restaurant/exterior-night-*` | IMG_3836 | full |
+| ~~`img/restaurant/exterior-night-*`~~ | IMG_3836 | removed from the page in v13 |
 | `img/restaurant/booths-*` | IMG_3941 | cropped to remove the "your table is waiting" line |
 | `img/restaurant/space-*` | IMG_3940 | original, "The Space" text intact |
-| `img/restaurant/exterior-star-*` | IMG_3835 | full (also reused in Catering & Banquets) |
+| `img/restaurant/exterior-star-*` | IMG_3835 | v13: 4:5 crop holding the whole lit star and sign, first in The Restaurant (also reused in Catering & Banquets) |
 Not used (say "your table is waiting"): IMG_3942, IMG_3944.
 
 ## Catering & Banquets (Drive › Catering Services & Banquet Booking)

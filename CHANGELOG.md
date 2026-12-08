@@ -1,4 +1,12 @@
-# GrinTable home v12 (8 Dec 2026, Asia/Dubai)
+# GrinTable home v13 (8 Dec 2026, Asia/Dubai)
+
+From Jafer's 8:07 PM and 8:26 PM feedback on live v12. v12 stays untouched (rollback deployment 29f73b52).
+
+- Signature dishes: every image is now cover-cropped (zoomed) to fill the 4:5 card. The blurred fill from v12 is gone. Focal point per image chosen so the food and as much of the printed dish name as possible stay in frame (sideways shift on Ayakura Fry, Meals Ready, Enchanting Tawa Fish, Pasta Escalope Chicken, Pandan Chicken, Banana Leaf Wrapped Thai Fish, Fattoush). Re-exported webp with srcset (560, 1000).
+- Dish order unchanged: the Drive "Signature dishes" folder was re-listed and holds the same 37 files already on the box (newest 13:25 UTC), so no new dish files were found.
+- The Restaurant: the night exterior (IMG_3836) is removed. The carousel now starts with the Christmas star exterior (IMG_3835), then the interiors (5 photos). The carousel is switched from 3:2 to 4:5 portrait for all 5 photos, matching dishes, catering and team. The star crop now holds the whole lit star and the sign (the source photo itself cuts the right end of the sign). All restaurant images re-exported at 560 and 1000 wide, 4:5.
+
+# Earlier: GrinTable home v12 (8 Dec 2026, Asia/Dubai)
 
 From Jafer's 7:40 PM feedback on live v11. v11 stays untouched (rollback deployment 37dcc45d).
 
