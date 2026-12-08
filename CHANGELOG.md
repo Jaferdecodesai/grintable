@@ -1,3 +1,15 @@
+# GrinTable home v11 (8 Dec 2026, Asia/Dubai)
+
+From Jafer's 6:42 PM feedback on live v10. v10 stays untouched (rollback).
+
+- Brand: "GrinTable" (one word) in all page text, headings, title, meta, alt text, aria labels and footer. Verbatim review quotes keep the customers' wording.
+- One shared carousel (scroll-snap, 48px prev/next, arrow/Home/End keys, counter, progress bar, swipe, no autoplay) now drives Signature dishes, Inside GrinTable, Catering & Banquets photos, the team and Reviews.
+- Signature dishes: dish names removed from the page. 37 original images, text intact, natural aspect (no crop), in the slider. Featured card, grid and "See all dishes" removed.
+- Restaurant is now "Inside GrinTable": a 7-slide slider led by the kitchen loop, with the dining hall, reception, exteriors, booths and "The Space".
+- Catering & Banquets: three full-length videos (Business Conference, Birthday Celebration, Team Outing) with sound, native controls, poster, preload metadata, one plays at a time; source portrait aspect kept inside a full-width stage. Photos below in the slider. Unified enquiry form unchanged at the end.
+- Team: "Women of GrinTable" and the spotlight block removed; 12 photos in one "people behind the table" slider.
+- Self-check fixes: reviews counter noun, reviews slider width matched to the others, stage poster path, video duration labels match the player.
+
 # Grin Table home v10 (live build, 8 Dec 2026, Asia/Dubai)
 
 Built from a copy of home-v8. Deployed to grintable.aqionlabs.ai (Cloudflare Pages project `grintable`) with Jafer's authorisation.

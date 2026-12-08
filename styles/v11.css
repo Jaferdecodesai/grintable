@@ -1,0 +1,32 @@
+/* GrinTable home v11 (8 Dec 2026): one shared carousel for dishes, restaurant, catering photos, team and reviews;
+   full-length event videos. Buttons, bar, progress and spacing come from the v9 .rv-* rules; this file adds the media slides. */
+.rv-track{position:relative}
+.rv-wrap--wide{max-width:none}
+.rv-track--media{--cx-h:clamp(320px,36vw,540px);align-items:flex-start}
+.rv-track--media .rv-card.cx-slide{flex:0 0 auto;display:block;height:var(--cx-h);aspect-ratio:var(--ar);min-width:0;overflow:hidden;background:var(--gt-peach-100);scroll-snap-align:start}
+.cx-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.cx-slide .vid{height:100%;width:100%}
+.section-head--center .lead{margin-inline:auto;text-align:center}
+.rs .rv-wrap{margin-top:var(--space-12)}
+.team .section-head--center{margin-bottom:var(--space-12)}
+
+/* Event videos: full length, native controls, source aspect kept; blurred poster fills the full-width stage */
+.evv-list{display:grid;gap:clamp(48px,7vw,96px);margin-bottom:var(--space-24)}
+.evv-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.evv-title{font-family:var(--font-display);font-size:var(--fs-h3);font-weight:400;line-height:var(--lh-heading);color:var(--gt-jungle-800);margin:0}
+.evv-meta{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gt-ink-600)}
+.evv-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:var(--gt-jungle-900);padding:clamp(16px,3vw,40px) 0}
+.evv-stage::before{content:"";position:absolute;inset:-48px;z-index:-1;background:var(--bg) center/cover no-repeat;filter:blur(36px) brightness(.5) saturate(1.2)}
+.evv-stage video{display:block;height:min(84vh,820px);width:auto;max-width:100%;background:#000}
+.evv-stage video:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.ev-sub{font-family:var(--font-display);font-size:var(--fs-h3);font-weight:400;line-height:var(--lh-heading);color:var(--gt-jungle-800);margin:0 0 var(--space-6)}
+.ev .rv-wrap{margin-bottom:var(--space-24)}
+
+@media (max-width:1024px){.rv-track--media{--cx-h:clamp(300px,44vw,460px)}}
+@media (max-width:720px){
+  .rv-track--media .rv-card.cx-slide{flex:0 0 82%;height:auto}
+  .rv-track--media{align-items:center}
+  .evv-stage{padding:0}
+  .evv-stage video{width:100%;height:auto}
+  .evv-head{align-items:flex-start;flex-direction:column;gap:var(--space-2)}
+}

@@ -281,28 +281,36 @@ document.addEventListener('keydown', e => {
   figs.forEach(f => io.observe(f));
 })();
 
-// Reviews carousel: scroll-snap track, prev/next, arrow keys, no autoplay.
-(() => {
-  const root = document.querySelector('[data-carousel]');
-  if (!root) return;
+// Shared carousel (dishes, restaurant, catering photos, team, reviews): scroll-snap track, prev/next, arrow keys, no autoplay.
+document.querySelectorAll('[data-carousel]').forEach(root => {
   const track = root.querySelector('[data-rv-track]');
-  const cards = [...track.children];
+  const slides = [...track.children];
   const prev = root.querySelector('[data-rv-prev]');
   const next = root.querySelector('[data-rv-next]');
   const count = root.querySelector('[data-rv-count]');
   const bar = root.querySelector('[data-rv-progress]');
+  const noun = root.dataset.noun || 'Slide';
   const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
-  const current = () => Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+  const current = () => {
+    let best = 0, d = Infinity;
+    slides.forEach((c, i) => { const x = Math.abs(c.offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } });
+    return best;
+  };
   const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const i = track.scrollLeft >= max - 2 ? cards.length - 1 : current();
-    count.textContent = `Review ${i + 1} of ${cards.length}`;
+    const max = maxScroll();
+    const i = track.scrollLeft >= max - 2 ? slides.length - 1 : current();
+    count.textContent = `${noun} ${i + 1} of ${slides.length}`;
     prev.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
     next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 2));
     if (bar) bar.style.transform = `scaleX(${max > 0 ? (0.12 + 0.88 * track.scrollLeft / max).toFixed(3) : 1})`;
   };
-  const go = dir => track.scrollBy({ left: dir * step(), behavior: behavior() });
+  const goTo = i => track.scrollTo({ left: Math.min(slides[Math.max(0, Math.min(slides.length - 1, i))].offsetLeft, maxScroll()), behavior: behavior() });
+  const go = dir => {
+    const c = current();
+    const atSlide = Math.abs(slides[c].offsetLeft - track.scrollLeft) < 4;
+    goTo(dir > 0 ? c + 1 : (atSlide ? c - 1 : c));
+  };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
   track.addEventListener('keydown', e => {
@@ -314,7 +322,10 @@ document.addEventListener('keydown', e => {
   let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 40); }, { passive: true });
   addEventListener('resize', update, { passive: true });
   update();
-})();
+});
 
-// "See all dishes" text link opens the dishes drawer.
-document.querySelectorAll('[data-open-all]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('dx-all'); if (d) d.open = true; }));
+// Event videos carry sound: only one plays at a time.
+(() => {
+  const vs = [...document.querySelectorAll('video[data-evv]')];
+  vs.forEach(v => v.addEventListener('play', () => vs.forEach(o => { if (o !== v && !o.paused) o.pause(); })));
+})();
