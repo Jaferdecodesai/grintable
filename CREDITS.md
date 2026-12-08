@@ -73,14 +73,14 @@ Not used (say "your table is waiting"): IMG_3942, IMG_3944.
 ## Catering & Banquets (Drive › Catering Services & Banquet Booking)
 | File | Source | Treatment |
 |---|---|---|
-| `video/conference.mp4` | BusinessConference.mov | full length 1:01, with sound, 720×1300, 8.1 MB |
-| `video/birthday.mp4` | BirthdayCelebration.mov | full length 0:56, with sound, 720×1276, 8.7 MB |
-| `video/outing.mp4` | TeamOuting.mov | full length 0:43, with sound, 720×1238, 5.6 MB |
+| `video/conference.mp4` | BusinessConference.mov | full length 1:01, with sound, 576×1040, 5.1 MB |
+| `video/birthday.mp4` | BirthdayCelebration.mov | full length 0:56, with sound, 576×1022, 5.1 MB |
+| `video/outing.mp4` | TeamOuting.mov | full length 0:43, with sound, 576×990, 5.1 MB |
 | `img/catering/decor-*` | IMG_3919 | full |
 | `img/catering/home-is-people-*` | IMG_3916 | full, "Home is people" text intact |
 | `img/catering/cake-*` | IMG_3924 | cropped to the cake (family and children not shown) |
 | `img/catering/table-*` | IMG_3916 | cropped to the table |
-Videos: H.264 + AAC 80 kbps, 30 fps, faststart, native controls, preload metadata, poster. Jafer confirmed on 8 Dec 2026 that guests may appear in these three clips (6:43 PM message).
+Videos: H.264 two-pass + AAC 64 kbps, 576 px wide, 30 fps, faststart, native controls, preload metadata, poster. Jafer confirmed on 8 Dec 2026 that guests may appear in these three clips. **[CONFIRM]** children are visible in the full clips; Jafer to confirm that is fine.
 Held back: IMG_3920 (toddler is the focus of the shot). Say the word to add it.
 
 ## The team (Drive › Meet the team) **[CONFIRM staff consent]** for every photo

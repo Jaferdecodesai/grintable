@@ -1,5 +1,5 @@
-# Grin Table
+# GrinTable
 
-Static home page for Grin Table, Perinthalmanna.
+Static home page for GrinTable, Perinthalmanna.
 
 Live: https://grintable.aqionlabs.ai
