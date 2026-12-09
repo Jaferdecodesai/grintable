@@ -34,3 +34,19 @@
   .rs-vid{max-width:320px;margin-inline:auto}
   .rv-track--media.r32 .rv-card.cx-slide{flex:0 0 82%}
 }
+
+/* GrinTable home v15 (9 Dec 2026): restaurant kitchen video aligned to the 4:5 image card row. */
+@media (min-width:721px){
+  .rs-grid{--cx-h:clamp(320px,36vw,540px);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:var(--v9-gap);align-items:start}
+  @media (max-width:1024px){.rs-grid{--cx-h:clamp(300px,44vw,460px)}}
+  .rs-grid>.rv-wrap{grid-column:2;grid-row:1 / -1;display:grid;grid-template-rows:subgrid}
+  .rs-grid>.rv-wrap>.rv-bar{grid-row:1}
+  .rs-grid>.rv-wrap>#restaurant-track{grid-row:2}
+  .rs-grid>.rv-wrap>.rv-progress{grid-row:3}
+  .rs-grid>.rs-vid{grid-column:1;grid-row:2;align-self:start;height:var(--cx-h);width:auto;aspect-ratio:540/856;background:transparent}
+  .rs-grid>.rs-vid video{object-fit:contain}
+}
+@media (max-width:720px){
+  .rs-vid{width:82%;max-width:none;margin-inline:0;aspect-ratio:540/856}
+  .rs-vid video{object-fit:contain}
+}

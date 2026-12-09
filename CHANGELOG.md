@@ -1,4 +1,14 @@
-# GrinTable home v14 (8 Dec 2026, Asia/Dubai)
+# GrinTable home v15 (9 Dec 2026, Asia/Dubai)
+
+From Jafer's 11:46 AM note: "make the video to align with the images for the restaurant section." v14 stays untouched (rollback deployment b43f483e).
+
+- Restaurant section only, new stylesheet `styles/v15.css` (copy of v14.css plus the rules below).
+- Desktop and tablet (721 px and up, video beside the slider): the grid uses subgrid rows so the kitchen video sits in the card row, below the counter/controls bar. Video height = card height (`--cx-h`), top and bottom edges match. The column gap equals the gap between cards (`--v9-gap`).
+- The video box uses the file's own ratio 540:856 (about 0.631), not 9:16, with `object-fit: contain`, so nothing is cropped. The file itself is not 9:16 (source Kitchen.mov is 1080x1710).
+- Mobile (720 px and below): video stays first, left-aligned, width 82% of the content column, the same as the slider cards, same 0 radius.
+- Video file, autoplay, muted loop and pause button unchanged.
+
+# Earlier: GrinTable home v14 (8 Dec 2026, Asia/Dubai)
 
 From Jafer's 9:51 PM note: he re-uploaded the restaurant images as 4:5 in the Drive "Restaurants Images" folder; use them as-is, keep the video, show the outdoor image then the image with "space" written on it. v13 stays untouched (rollback deployment e4b227fc).
 
