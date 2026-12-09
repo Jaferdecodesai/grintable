@@ -1,4 +1,4 @@
-# GrinTable
+# GrinTable - Client Website 
 
 Static home page for GrinTable, Perinthalmanna.
 
